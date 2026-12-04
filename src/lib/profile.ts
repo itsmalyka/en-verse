@@ -3,6 +3,17 @@ import { SONG_LIMIT } from "./songs";
 // Every choice offered during onboarding. The server validates against these.
 export const MEMBERS = ["Jungwon", "Heeseung", "Jay", "Jake", "Sunghoon", "Sunoo", "Ni-ki"];
 
+// Shown on the member cards once they flip. Photos are in public/assets/bias.
+export const MEMBER_NICKNAMES: Record<string, string> = {
+  Jungwon: "Sheep Garden",
+  Heeseung: "Bambi",
+  Jay: "Jjongsaeng",
+  Jake: "Ikeu",
+  Sunghoon: "Baekgu",
+  Sunoo: "Ddeonu",
+  "Ni-ki": "Nishimura-Manimura",
+};
+
 export const ALBUMS = [
   "Border: Day One", "Border: Carnival", "Dimension: Dilemma", "Dimension: Answer", "Manifesto: Day 1",
   "Dark Blood", "Orange Blood", "Memorabilia", "Romance: Untold", "Desire: Unleash", "The Sin: Vanish",
@@ -54,7 +65,7 @@ export type Profile = {
   badge: string;
   biases: string[];
   bias_wreckers: string[];
-  favorite_album: string;
+  favorite_albums: string[];
   favorite_era: string;
   favorite_songs: string[];
   interests: string[];
@@ -69,7 +80,7 @@ export const EMPTY_PROFILE: Profile = {
   badge: "",
   biases: [],
   bias_wreckers: [],
-  favorite_album: "",
+  favorite_albums: [],
   favorite_era: "",
   favorite_songs: [],
   interests: [],
@@ -99,9 +110,11 @@ export const STEP_FIELDS: (keyof Profile)[][] = [
   ["username", "display_name"],
   ["avatar", "accessory", "color"],
   ["badge"],
-  ["biases", "bias_wreckers"],
-  ["favorite_album"],
-  ["favorite_era", "favorite_songs"],
+  ["biases"],
+  ["bias_wreckers"],
+  ["favorite_albums"],
+  ["favorite_era"],
+  ["favorite_songs"],
   ["interests"],
 ];
 
@@ -122,7 +135,7 @@ export function profileError(p: Profile): string | null {
     !ACCESSORIES.includes(p.accessory) ||
     !COLORS.includes(p.color) ||
     !within(p.bias_wreckers, MEMBERS) ||
-    !optional(p.favorite_album, ALBUMS) ||
+    !within(p.favorite_albums, ALBUMS) ||
     !optional(p.favorite_era, ERAS) ||
     !within(p.interests, INTERESTS)
   ) {

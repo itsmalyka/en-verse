@@ -30,15 +30,15 @@ export default function SongPicker({ selected, onChange }: { selected: string[];
 
   return (
     <fieldset className="flex flex-col gap-2">
-      <legend className="mb-1.5 text-sm text-white/80">
-        Songs on repeat ({selected.length}/{SONG_LIMIT})
+      <legend className="mb-2 text-[0.95rem] text-white/85">
+        Pick up to {SONG_LIMIT} ({selected.length}/{SONG_LIMIT})
       </legend>
 
       {selected.length > 0 && (
-        <ul className="flex flex-wrap gap-2">
+        <ul className="flex gap-2 overflow-x-auto">
           {selected.map((song) => (
-            <li key={song}>
-              <button type="button" onClick={() => toggle(song)} aria-label={`Remove ${song}`} className="rounded-full border border-pink-200 bg-pink-400/40 px-3 py-1.5 text-sm">
+            <li key={song} className="shrink-0">
+              <button type="button" onClick={() => toggle(song)} aria-label={`Remove ${song}`} className="min-h-11 rounded-full border border-pink-200 bg-pink-400/40 px-4 text-[0.95rem]">
                 ♪ {song} <span aria-hidden>✕</span>
               </button>
             </li>
@@ -58,7 +58,7 @@ export default function SongPicker({ selected, onChange }: { selected: string[];
         className="w-full rounded-xl border border-white/20 bg-white/[.06] px-4 py-2.5 text-base placeholder:text-white/40 focus:border-pink-200 focus:outline-none"
       />
 
-      <ul className="max-h-56 overflow-y-auto rounded-xl border border-white/15 bg-white/[.04] p-1">
+      <ul className="h-[clamp(9rem,34dvh,20rem)] overflow-y-auto overscroll-contain rounded-xl border border-white/15 bg-white/[.04] p-1">
         {matches.map((song) => {
           const active = selected.includes(song);
           return (
@@ -68,7 +68,7 @@ export default function SongPicker({ selected, onChange }: { selected: string[];
                 aria-pressed={active}
                 disabled={full && !active}
                 onClick={() => toggle(song)}
-                className="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-white/10 aria-pressed:bg-pink-400/25 disabled:opacity-40"
+                className="flex w-full items-center justify-between gap-2 min-h-11 rounded-lg px-3 py-2 text-left text-base hover:bg-white/10 aria-pressed:bg-pink-400/25 disabled:opacity-40"
               >
                 {song}
                 <span aria-hidden className="text-pink-200">{active ? "✓" : "＋"}</span>

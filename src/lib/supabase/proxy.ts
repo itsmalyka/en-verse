@@ -33,7 +33,7 @@ export async function updateSession(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   const target =
-    !signedIn && ["/home", "/profile", "/welcome"].includes(pathname)
+    !signedIn && ["/home", "/profile", "/welcome", "/chats"].some((p) => pathname === p || pathname.startsWith(`${p}/`))
       ? "/login"
       : signedIn && pathname === "/login" && request.method === "GET"
         ? "/home"
