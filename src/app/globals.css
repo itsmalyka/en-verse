@@ -277,3 +277,13 @@ body {
   .redaction { inset: 20% 8%; background: #2a1708; animation: redaction 1.1s 0.5s ease-in both; }
   .tumbleweed { bottom: 4px; width: 28px; height: 28px; border-radius: 999px; border: 2px dashed #6b4422; box-shadow: inset 0 0 0 5px #8a5a2b55; animation: tumbleweed 2s linear both; }
 }
+
+/* The message you jumped to from a reply or a pin. */
+@keyframes message-flash {
+  from { background: rgba(249, 168, 212, 0.4); }
+  to { background: transparent; }
+}
+
+.message-flash {
+  animation: message-flash 1.4s ease-out;
+}

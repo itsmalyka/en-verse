@@ -86,10 +86,10 @@ export default function Board({ userId }: { userId: string }) {
   };
 
   const byline = (note: WallNote) => (
-    <>
+    <Link href={`/u/${note.profiles.username}`} aria-label={`View @${note.profiles.username}'s profile`} onClick={() => dialog.current?.close()} className="relative z-10 flex min-h-9 min-w-0 flex-1 touch-manipulation items-center gap-1.5 text-left">
       <Avatar avatar={note.profiles.avatar} accessory={note.profiles.accessory} color={note.profiles.color} className="size-5" />
-      <span className="min-w-0 flex-1 truncate opacity-75">@{note.profiles.username}</span>
-    </>
+      <span className="min-w-0 truncate underline-offset-2 opacity-75 hover:underline">@{note.profiles.username}</span>
+    </Link>
   );
 
   return (

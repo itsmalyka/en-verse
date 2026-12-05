@@ -7,7 +7,6 @@ export default function ProfileCard({ profile, compact = false }: { profile: Pro
   const details = [
     [profile.bias_wreckers.length > 1 ? "Bias wreckers" : "Bias wrecker", profile.bias_wreckers.join(", ")],
     [profile.favorite_albums.length > 1 ? "Albums" : "Album", profile.favorite_albums.join(", ")],
-    ["Era", profile.favorite_era],
     ["Songs", profile.favorite_songs.filter(Boolean).join(", ")],
   ].filter(([, value]) => value);
 

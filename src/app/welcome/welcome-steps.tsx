@@ -9,7 +9,7 @@ import Avatar from "@/components/avatar";
 import ProfileCard from "@/components/profile-card";
 import SongPicker from "@/components/song-picker";
 import {
-  ACCESSORIES, AVATARS, BADGE_EMOJIS, BADGE_TEXT_LIMIT, COLORS, ERAS, INTERESTS, MEMBERS, MEMBER_NICKNAMES,
+  ACCESSORIES, AVATARS, BADGE_EMOJIS, BADGE_TEXT_LIMIT, COLORS, INTERESTS, MEMBERS, MEMBER_NICKNAMES,
   USERNAME_PATTERN, randomUsername, splitBadge, type Profile,
 } from "@/lib/profile";
 import type { Album } from "@/lib/albums";
@@ -19,7 +19,7 @@ const field =
   "w-full rounded-xl border border-white/20 bg-white/[.06] px-4 py-2.5 text-base text-white placeholder:text-white/40 focus:border-pink-200 focus:outline-none [&>option]:text-black";
 const primary = "rounded-xl bg-gradient-to-r from-pink-500 to-violet-500 px-4 py-3 font-medium disabled:opacity-60";
 
-const TITLES = ["Choose your identity", "Create your look", "Make your badge", "Who has your heart?", "The plot twist ✦", "Your favorite albums", "Your favorite era", "Songs on repeat", "Find your people"];
+const TITLES = ["Choose your identity", "Create your look", "Make your badge", "Who has your heart?", "The plot twist ✦", "Your favorite albums", "Songs on repeat", "Find your people"];
 const LOUNGE = TITLES.length;
 // A short celebration plays after this step, before the ENHYPEN questions.
 const BADGE_STEP = 2;
@@ -374,17 +374,9 @@ export default function WelcomeSteps({ albums, userId, initial, startStep }: { a
 
       {step === 5 && <AlbumSwiper albums={albums} selected={profile.favorite_albums} onChange={(albums) => set("favorite_albums", albums)} />}
 
-      {step === 6 && (
-          <Group label="Which era had you hooked?">
-            {ERAS.map((era) => (
-              <Chip key={era} active={profile.favorite_era === era} onClick={() => set("favorite_era", profile.favorite_era === era ? "" : era)}>{era}</Chip>
-            ))}
-          </Group>
-      )}
+      {step === 6 && <SongPicker selected={profile.favorite_songs} onChange={(songs) => set("favorite_songs", songs)} />}
 
-      {step === 7 && <SongPicker selected={profile.favorite_songs} onChange={(songs) => set("favorite_songs", songs)} />}
-
-      {step === 8 && (
+      {step === 7 && (
         <Group label="What are you here for?">
           {INTERESTS.map((interest) => (
             <Chip key={interest} active={profile.interests.includes(interest)} onClick={() => toggle("interests", interest)}>{interest}</Chip>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, Suspense, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { preview, type Message } from "@/lib/chat";
+import { mentions, preview, type Message } from "@/lib/chat";
 
 type Unread = {
   counts: Record<string, number>;
@@ -75,13 +75,15 @@ function Notifications() {
       const { data: auth } = await supabase.auth.getSession();
       if (message.sender_id === auth.session?.user.id) return;
       if (path.current === `/chats/${message.chat_id}` && document.visibilityState === "visible") return;
-      const [{ data: sender }, { data: chat }] = await Promise.all([
+      const [{ data: sender }, { data: chat }, { data: me }] = await Promise.all([
         supabase.from("profiles").select("display_name").eq("id", message.sender_id).maybeSingle(),
         supabase.from("chats").select("name").eq("id", message.chat_id).maybeSingle(),
+        supabase.from("profiles").select("username").eq("id", auth.session?.user.id ?? "").maybeSingle(),
       ]);
       if (closed) return;
       const name = sender?.display_name ?? "Someone";
-      setToast({ id: message.id, chatId: message.chat_id, title: chat?.name ? `${name} in ${chat.name}` : name, body: preview(message) });
+      const who = me?.username && mentions(message.body, me.username) ? `${name} mentioned you` : name;
+      setToast({ id: message.id, chatId: message.chat_id, title: chat?.name ? `${who} in ${chat.name}` : who, body: preview(message) });
     }
 
     // RLS only delivers messages from this person's own chats.

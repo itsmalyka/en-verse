@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
-import type { Message, MessageKind } from "@/lib/chat";
+import type { Message, MessageKind, Person } from "@/lib/chat";
 import { shrink } from "@/lib/image";
 import { createClient } from "@/lib/supabase/client";
 import Stickers from "./stickers";
@@ -16,7 +16,17 @@ const EXTENSIONS: Record<string, string> = {
 };
 const icon = "flex size-9 shrink-0 items-center justify-center rounded-full text-lg hover:bg-white/10 disabled:opacity-50";
 
-export default function Composer({ chatId, userId, onSent }: { chatId: string; userId: string; onSent: (message: Message) => void }) {
+type Props = {
+  chatId: string;
+  userId: string;
+  people: Person[];
+  replyTo?: { id: number; name: string; text: string };
+  onCancelReply: () => void;
+  onTyping: () => void;
+  onSent: (message: Message) => void;
+};
+
+export default function Composer({ chatId, userId, people, replyTo, onCancelReply, onTyping, onSent }: Props) {
   const [text, setText] = useState("");
   const [panel, setPanel] = useState<"emoji" | "stickers">();
   const [error, setError] = useState("");
@@ -25,9 +35,27 @@ export default function Composer({ chatId, userId, onSent }: { chatId: string; u
   const recorder = useRef<MediaRecorder>(null);
   // Set when a recording should be thrown away instead of sent.
   const discard = useRef(false);
+  const input = useRef<HTMLInputElement>(null);
+  // A recording is sent from an older render, so the reply is read from here.
+  const reply = useRef<number>(undefined);
+  useEffect(() => {
+    reply.current = replyTo?.id;
+    if (replyTo) input.current?.focus();
+  }, [replyTo?.id]); // eslint-disable-line react-hooks/exhaustive-deps -- only a new reply moves focus
+
+  // Offers names while an @word is being typed at the end.
+  const partial = text.match(/(?:^|\s)@([A-Za-z0-9_]*)$/)?.[1].toLowerCase();
+  const suggestions = partial === undefined ? [] : people
+    .filter((p) => p.username.startsWith(partial) || p.display_name.toLowerCase().startsWith(partial))
+    .slice(0, 8);
+
+  function mention(username: string) {
+    setText(`${text.slice(0, text.lastIndexOf("@"))}@${username} `.slice(0, 2000));
+    input.current?.focus();
+  }
 
   async function insert(fields: { body?: string; kind?: MessageKind; media_path?: string }) {
-    const { data, error } = await createClient().from("messages").insert({ chat_id: chatId, ...fields }).select().single();
+    const { data, error } = await createClient().from("messages").insert({ chat_id: chatId, ...fields, ...(reply.current && { reply_to: reply.current }) }).select().single();
     if (!error) onSent(data as Message);
     return !error;
   }
@@ -138,6 +166,24 @@ export default function Composer({ chatId, userId, onSent }: { chatId: string; u
           )}
         </div>
       )}
+      {replyTo && (
+        <div className="mb-2 flex items-center gap-2 rounded-lg border-l-2 border-pink-300 bg-white/[.08] pl-2 text-xs">
+          <p className="min-w-0 flex-1 py-1">
+            <span className="block truncate font-semibold text-pink-200">Replying to {replyTo.name}</span>
+            <span className="block truncate text-white/70">{replyTo.text}</span>
+          </p>
+          <button type="button" aria-label="Cancel reply" onClick={onCancelReply} className="size-10 shrink-0">✕</button>
+        </div>
+      )}
+      {suggestions.length > 0 && !recording && (
+        <ul aria-label="Mention someone" className="mb-2 flex gap-1 overflow-x-auto [scrollbar-width:none]">
+          {suggestions.map((p) => (
+            <li key={p.id} className="shrink-0">
+              <button type="button" onClick={() => mention(p.username)} className="h-10 rounded-full border border-white/20 bg-white/[.08] px-3 text-sm">@{p.username}</button>
+            </li>
+          ))}
+        </ul>
+      )}
       {recording ? (
         <div className="flex items-center gap-2">
           <button type="button" onClick={() => stop(false)} className="h-9 px-3 text-sm text-white/70">Cancel</button>
@@ -152,7 +198,7 @@ export default function Composer({ chatId, userId, onSent }: { chatId: string; u
             <span aria-hidden>📎</span>
             <input type="file" accept="image/*,video/mp4,video/webm,video/quicktime" onChange={attach} disabled={busy} aria-label="Send a photo or video" className="sr-only" />
           </label>
-          <input value={text} onChange={(e) => setText(e.target.value)} maxLength={2000} aria-label="Message" placeholder={busy ? "Sending…" : "Message"} autoComplete="off" enterKeyHint="send" className="h-9 min-w-0 flex-1 rounded-full border border-white/20 bg-white/[.06] px-3 text-base placeholder:text-sm placeholder:text-white/40 focus:border-pink-200 focus:outline-none" />
+          <input ref={input} value={text} onChange={(e) => { setText(e.target.value); if (e.target.value.trim()) onTyping(); }} maxLength={2000} aria-label="Message" placeholder={busy ? "Sending…" : "Message"} autoComplete="off" enterKeyHint="send" className="h-9 min-w-0 flex-1 rounded-full border border-white/20 bg-white/[.06] px-3 text-base placeholder:text-sm placeholder:text-white/40 focus:border-pink-200 focus:outline-none" />
           {text.trim() ? (
             <button type="submit" disabled={busy} aria-label="Send" className="size-9 shrink-0 rounded-full bg-gradient-to-br from-pink-500 to-violet-500 disabled:opacity-50">➤</button>
           ) : (

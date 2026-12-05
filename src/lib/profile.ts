@@ -14,8 +14,6 @@ export const MEMBER_NICKNAMES: Record<string, string> = {
   "Ni-ki": "Nishimura-Manimura",
 };
 
-export const ERAS = ["Border", "Dimension", "Manifesto", "Blood", "Romance", "Desire", "The Sin"];
-
 export const INTERESTS = ["Chatting", "Gaming", "Music", "Fan art", "Streaming", "Photocards", "Dance covers", "Fan fiction"];
 
 export const AVATARS = ["cat", "bunny", "bear", "fox", "ghost", "bat"];
@@ -51,7 +49,6 @@ export type Profile = {
   biases: string[];
   bias_wreckers: string[];
   favorite_albums: string[];
-  favorite_era: string;
   favorite_songs: string[];
   interests: string[];
 };
@@ -66,7 +63,6 @@ export const EMPTY_PROFILE: Profile = {
   biases: [],
   bias_wreckers: [],
   favorite_albums: [],
-  favorite_era: "",
   favorite_songs: [],
   interests: [],
 };
@@ -98,7 +94,6 @@ export const STEP_FIELDS: (keyof Profile)[][] = [
   ["biases"],
   ["bias_wreckers"],
   ["favorite_albums"],
-  ["favorite_era"],
   ["favorite_songs"],
   ["interests"],
 ];
@@ -106,7 +101,6 @@ export const STEP_FIELDS: (keyof Profile)[][] = [
 /** Returns what's wrong with a profile, or null if it can be saved. */
 export function profileError(p: Profile, albums: string[] = []): string | null {
   const within = (list: string[], allowed: string[]) => list.every((item) => allowed.includes(item));
-  const optional = (value: string, allowed: string[]) => !value || allowed.includes(value);
 
   if (!USERNAME_PATTERN.test(p.username)) return "Usernames are 3–20 characters: letters, numbers and underscores.";
   if (!p.display_name || p.display_name.length > 50) return "Enter a display name of up to 50 characters.";
@@ -121,7 +115,6 @@ export function profileError(p: Profile, albums: string[] = []): string | null {
     !COLORS.includes(p.color) ||
     !within(p.bias_wreckers, MEMBERS) ||
     !within(p.favorite_albums, albums) ||
-    !optional(p.favorite_era, ERAS) ||
     !within(p.interests, INTERESTS)
   ) {
     return "One of your choices isn't available. Pick it again.";

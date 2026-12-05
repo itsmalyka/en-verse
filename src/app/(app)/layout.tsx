@@ -2,6 +2,7 @@ import Image from "next/image";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import AppNav from "@/components/app-nav";
+import { OnlineProvider } from "@/components/chat/presence";
 import UnreadProvider from "@/components/chat/unread";
 import { requireProfile } from "@/lib/session";
 
@@ -9,6 +10,7 @@ import { requireProfile } from "@/lib/session";
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
     <UnreadProvider>
+      <OnlineProvider>
       <div className="relative isolate flex h-dvh flex-col-reverse overflow-hidden font-sans text-white md:flex-row">
         <Image src="/assets/backgrounds/login.png" alt="" fill preload className="-z-20 object-cover" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[#14082e]/70" />
@@ -21,6 +23,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
           </Suspense>
         </main>
       </div>
+      </OnlineProvider>
     </UnreadProvider>
   );
 }

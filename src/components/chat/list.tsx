@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import Avatar from "@/components/avatar";
+import { useOnline } from "@/components/chat/presence";
 import { Bell, useUnread } from "@/components/chat/unread";
 import { CHAT_COLUMNS, PERSON_COLUMNS, partner, type Chat, type Person } from "@/lib/chat";
 import { createClient } from "@/lib/supabase/client";
@@ -38,6 +39,7 @@ export default function ChatList({ userId }: { userId: string }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const { counts } = useUnread();
+  const online = useOnline();
 
   // Everything RLS lets this person see: their direct chats and all rooms.
   const load = useCallback(async () => {
@@ -161,7 +163,12 @@ export default function ChatList({ userId }: { userId: string }) {
                         </span>
                       </>
                     ) : (
-                      person && <PersonRow person={person} />
+                      person && (
+                        <>
+                          <PersonRow person={person} />
+                          {online.has(person.id) && <span className="size-2.5 shrink-0 rounded-full bg-emerald-400"><span className="sr-only">Online</span></span>}
+                        </>
+                      )
                     )}
                     <Bell count={counts[chat.id] ?? 0} className="ml-auto" />
                   </Link>
