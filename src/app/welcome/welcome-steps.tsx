@@ -82,6 +82,14 @@ function MemberPicker({ label, selected, onToggle }: { label: string; selected: 
   );
 }
 
+function Arrow({ path }: { path: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className="size-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d={path} />
+    </svg>
+  );
+}
+
 function Group({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <fieldset>
@@ -253,7 +261,21 @@ export default function WelcomeSteps({ albums, userId, initial, startStep }: { a
 
   return (
     <form onSubmit={next} onTouchStart={swipeStart} onTouchEnd={swipeEnd} noValidate className="flex flex-col gap-3 overflow-x-clip">
-      <div className="text-center">
+      <div className="relative min-h-11 px-12 text-center">
+        {step > 0 && (
+          <button type="button" onClick={back} aria-label="Back" title="Back" className="absolute left-0 top-0 flex size-11 items-center justify-center rounded-full border border-white/25 bg-black/30 active:scale-90">
+            <Arrow path="M15 5l-7 7 7 7" />
+          </button>
+        )}
+        <button
+          type="submit"
+          disabled={pending || uploading}
+          aria-label={step === TITLES.length - 1 ? "Enter the lounge" : "Next"}
+          title={step === TITLES.length - 1 ? "Enter the lounge" : "Next"}
+          className="absolute right-0 top-0 flex size-11 items-center justify-center rounded-full bg-gradient-to-br from-pink-500 to-violet-500 shadow-lg active:scale-90 disabled:animate-pulse disabled:opacity-60"
+        >
+          <Arrow path={step === TITLES.length - 1 ? "M5 13l5 5 9-11" : "M9 5l7 7-7 7"} />
+        </button>
         <p className="text-[0.8rem] uppercase tracking-[.2em] text-pink-200">Step {step + 1} of {TITLES.length + 1}</p>
         <h1 className="text-[1.35rem] font-semibold leading-snug">{TITLES[step]}</h1>
         <div aria-hidden className="flex justify-center gap-1.5 text-xs">
@@ -372,20 +394,7 @@ export default function WelcomeSteps({ albums, userId, initial, startStep }: { a
 
       </div>
 
-      {/* Every step fits one screen, so these need no pinning or backdrop. */}
-      <div>
-        <p role="alert" className="text-center text-sm text-pink-200 not-empty:mb-2">{error}</p>
-        <div className="flex gap-2">
-          {step > 0 && (
-            <button type="button" onClick={back} className="min-h-12 rounded-xl border border-white/25 px-5 text-white/80">
-              Back
-            </button>
-          )}
-          <button type="submit" disabled={pending || uploading} className={`${primary} min-h-12 flex-1`}>
-            {pending ? "One moment…" : step === TITLES.length - 1 ? "Enter the lounge" : "Next"}
-          </button>
-        </div>
-      </div>
+      <p role="alert" className="text-center text-sm text-pink-200 empty:hidden">{error}</p>
     </form>
   );
 }
