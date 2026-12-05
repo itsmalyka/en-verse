@@ -1,12 +1,13 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import Cake from "./cake";
 import "./wish.css";
 
 const COLORS = ["#fcd34d", "#f9a8d4", "#a78bfa", "#67e8f9", "#ffffff"];
 
 // Pops up a little while after you walk in, and can be brought back.
 export default function Wish() {
-  const [state, setState] = useState<"waiting" | "open" | "closed">("waiting");
+  const [state, setState] = useState<"waiting" | "open" | "cake" | "closed">("waiting");
 
   useEffect(() => {
     // 2.5s of walking through the door, then about 4s to look around.
@@ -15,14 +16,12 @@ export default function Wish() {
   }, []);
 
   if (state === "waiting") return null;
+  if (state === "cake") return <Cake onDone={() => setState("closed")} />;
   if (state === "closed") {
     return (
-      <>
-        <div className="wish-puff" aria-hidden />
-        <button type="button" className="wish-again" onClick={() => setState("open")}>
-          See the wish again
-        </button>
-      </>
+      <button type="button" className="wish-again" onClick={() => setState("open")}>
+        See the wish again
+      </button>
     );
   }
 
@@ -46,10 +45,13 @@ export default function Wish() {
         <Image src="/assets/party/partywelcome.jpeg" alt="The members holding a birthday cake" width={736} height={491} preload />
         <figcaption>
           <strong id="wish-title">Happy birthday!</strong>
-          <span>We saved you the first slice 🎂</span>
-          <small>A fan-made greeting</small>
+          <span>
+            We threw this party just for you. Thank you for being born, and for staying by our side. Tonight is all
+            yours, so make a wish. 🖤
+          </span>
+          <small>With love, ENHYPEN</small>
         </figcaption>
-        <button type="button" autoFocus onClick={() => setState("closed")}>
+        <button type="button" autoFocus onClick={() => setState("cake")}>
           Blow out the candles
         </button>
       </figure>

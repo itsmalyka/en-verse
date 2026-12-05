@@ -11,7 +11,7 @@
 
 .polaroid {
   /* Limited by height too, so it all fits a sideways phone. */
-  width: min(100%, 460px, max(240px, (100dvh - 230px) * 1.5));
+  width: min(100%, 460px, max(240px, (100dvh - 300px) * 1.5));
   margin: auto;
   padding: 12px 12px 16px;
   border-radius: 4px;
@@ -43,9 +43,16 @@
   color: #9d174d;
 }
 
+.polaroid span {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
 .polaroid small {
-  font-size: 11px;
-  opacity: 0.6;
+  margin-top: 4px;
+  font-size: 14px;
+  font-style: italic;
+  color: #9d174d;
 }
 
 .polaroid button,
@@ -76,38 +83,23 @@
   animation: wish-confetti linear both;
 }
 
-/* The smoke left behind by the candles. */
-.wish-puff {
-  position: absolute;
-  top: 40%;
-  left: 50%;
-  z-index: 8;
-  width: 40vmin;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, #e5e0eacc, transparent);
-  pointer-events: none;
-  animation: wish-puff 1.4s ease-out both;
-}
-
 @keyframes wish-fade { from { opacity: 0; } }
 @keyframes wish-drop { from { translate: 0 -110dvh; rotate: 14deg; } }
 @keyframes wish-confetti { to { translate: 40px 110dvh; rotate: 720deg; } }
-@keyframes wish-puff { from { scale: 0.2; opacity: 1; } to { scale: 2.2; opacity: 0; translate: -50% -90%; } }
 
 @media (prefers-reduced-motion: reduce) {
   .polaroid { animation: none; }
-  .wish-confetti, .wish-puff { display: none; }
+  .wish-confetti { display: none; }
 }
 
 /* A sideways phone: tighter, so the button stays on screen. */
 @media (max-height: 500px) {
   .wish { padding: 8px; }
-  .polaroid { width: min(100%, 380px); padding: 8px; }
-  .polaroid img { height: calc(100dvh - 170px); object-fit: cover; object-position: top; }
+  .polaroid { width: min(100%, 460px); padding: 8px; }
+  .polaroid img { height: calc(100dvh - 220px); object-fit: cover; object-position: top; }
   .polaroid figcaption { padding: 4px 0 6px; }
   .polaroid strong { font-size: 20px; }
-  .polaroid span { font-size: 13px; }
+  .polaroid span { font-size: 12px; line-height: 1.35; }
+  .polaroid small { margin-top: 0; font-size: 12px; }
   .polaroid button { padding: 6px 18px; }
 }
