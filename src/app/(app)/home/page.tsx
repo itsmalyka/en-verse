@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Avatar from "@/components/avatar";
-import LoungeBackground from "@/components/lounge-background";
 import { requireProfile } from "@/lib/session";
 
 export const metadata: Metadata = { title: "The lounge · EN-verse" };
@@ -18,7 +17,6 @@ export default async function LoungePage() {
 
   return (
     <div className="h-full overflow-y-auto p-3 md:p-8">
-      <LoungeBackground />
       <div className="mx-auto flex max-w-4xl flex-col gap-3">
         <header className="flex items-center gap-2.5">
           <Avatar avatar={profile.avatar} accessory={profile.accessory} color={profile.color} className="size-11 md:size-16" />

@@ -22,9 +22,9 @@ export default function AlbumSwiper({ albums, selected, onChange }: { albums: Al
   const [drag, setDrag] = useState(0);
   const [leaving, setLeaving] = useState(0); // -1 left, 1 right, 0 staying
   const [burst, setBurst] = useState<{ album: string; id: number } | null>(null);
-  // The screen behind the welcome panel, where the album's backdrop goes.
+  // The screen behind the swiper, where the album's backdrop goes.
   const [screen, setScreen] = useState<Element | null>(null);
-  const root = useCallback((node: HTMLDivElement | null) => setScreen(node?.closest("main") ?? null), []);
+  const root = useCallback((node: HTMLDivElement | null) => setScreen(node?.closest("[data-backdrop], main") ?? null), []);
   const start = useRef<number | null>(null);
 
   const current = albums[index];

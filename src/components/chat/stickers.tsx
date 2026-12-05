@@ -6,9 +6,20 @@ import { createClient } from "@/lib/supabase/client";
 const SIZE = 512;
 const SHAPES = [["square", "Rounded"], ["circle", "Circle"], ["full", "Original"]];
 
-export async function saveSticker(userId: string, blob: Blob) {
-  const extension = blob.type === "image/webp" ? "webp" : "png";
-  const { error } = await createClient().storage.from("stickers").upload(`${userId}/${crypto.randomUUID()}.${extension}`, blob, { contentType: blob.type });
+// Favourites live in a subfolder, so a sticker is in one place or the other.
+const FAVOURITES = "favourites";
+
+/** Adds a sticker to the collection. Named by its contents, so saving it again doesn't duplicate it. */
+export async function saveSticker(userId: string, blob: Blob, favourite = false) {
+  const bucket = createClient().storage.from("stickers");
+  const hash = await crypto.subtle.digest("SHA-256", await blob.arrayBuffer());
+  const hex = Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, "0")).join("");
+  const name = `${hex}.${blob.type === "image/webp" ? "webp" : "png"}`;
+  const plain = `${userId}/${name}`;
+  const starred = `${userId}/${FAVOURITES}/${name}`;
+  if (!favourite && (await bucket.exists(starred)).data) return true;
+  const { error } = await bucket.upload(favourite ? starred : plain, blob, { contentType: blob.type, upsert: true });
+  if (!error && favourite) await bucket.remove([plain]);
   return !error;
 }
 
@@ -47,7 +58,7 @@ async function draw(file: File, shape: string, text: string) {
   );
 }
 
-type Sticker = { path: string; url: string };
+type Sticker = { path: string; url: string; favourite: boolean };
 
 export default function Stickers({ userId, onSend }: { userId: string; onSend: (blob: Blob) => void }) {
   const [stickers, setStickers] = useState<Sticker[]>();
@@ -60,11 +71,13 @@ export default function Stickers({ userId, onSend }: { userId: string; onSend: (
 
   const load = useCallback(async () => {
     const bucket = createClient().storage.from("stickers");
-    const { data: files, error } = await bucket.list(userId, { limit: 100, sortBy: { column: "created_at", order: "desc" } });
-    if (error) return setError("Couldn't load your stickers.");
-    const paths = files.map((f) => `${userId}/${f.name}`);
+    const folders = [`${userId}/${FAVOURITES}`, userId];
+    const lists = await Promise.all(folders.map((folder) => bucket.list(folder, { limit: 100, sortBy: { column: "created_at", order: "desc" } })));
+    if (lists.some((list) => list.error)) return setError("Couldn't load your stickers.");
+    // Entries without an id are folders.
+    const paths = lists.flatMap((list, i) => (list.data ?? []).filter((f) => f.id).map((f) => `${folders[i]}/${f.name}`));
     const { data } = paths.length ? await bucket.createSignedUrls(paths, 60 * 60) : { data: [] };
-    setStickers((data ?? []).flatMap((s) => (s.path && s.signedUrl ? [{ path: s.path, url: s.signedUrl }] : [])));
+    setStickers((data ?? []).flatMap((s) => (s.path && s.signedUrl ? [{ path: s.path, url: s.signedUrl, favourite: s.path.startsWith(`${folders[0]}/`) }] : [])));
   }, [userId]);
 
   useEffect(() => {
@@ -114,6 +127,14 @@ export default function Stickers({ userId, onSend }: { userId: string; onSend: (
     else setError("Couldn't send that sticker.");
   }
 
+  async function star(sticker: Sticker) {
+    const name = sticker.path.split("/").pop()!;
+    const to = sticker.favourite ? `${userId}/${name}` : `${userId}/${FAVOURITES}/${name}`;
+    const { error } = await createClient().storage.from("stickers").move(sticker.path, to);
+    setError(error ? "Couldn't update your favourites." : "");
+    load();
+  }
+
   if (file) {
     return (
       <div className="flex flex-col items-center gap-2 p-2">
@@ -143,11 +164,16 @@ export default function Stickers({ userId, onSend }: { userId: string; onSend: (
           <input type="file" accept="image/*" onChange={pick} className="sr-only" />
         </label>
         {stickers?.map((sticker) => (
-          <button key={sticker.path} type="button" aria-label={removing ? "Delete sticker" : "Send sticker"} onClick={() => choose(sticker)} className="relative aspect-square rounded-xl hover:bg-white/10">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={sticker.url} alt="" className="size-full object-contain" />
-            {removing && <span aria-hidden className="absolute right-0 top-0 rounded-full bg-pink-500 px-1 text-xs">✕</span>}
-          </button>
+          <div key={sticker.path} className="relative aspect-square">
+            <button type="button" aria-label={removing ? "Delete sticker" : "Send sticker"} onClick={() => choose(sticker)} className="size-full rounded-xl hover:bg-white/10">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={sticker.url} alt="" className="size-full object-contain" />
+              {removing && <span aria-hidden className="absolute right-0 top-0 rounded-full bg-pink-500 px-1 text-xs">✕</span>}
+            </button>
+            {!removing && (
+              <button type="button" aria-label="Favourite" aria-pressed={sticker.favourite} onClick={() => star(sticker)} className="absolute right-0 top-0 size-6 rounded-full bg-black/50 text-sm leading-none text-white/80 aria-pressed:text-yellow-300">{sticker.favourite ? "★" : "☆"}</button>
+            )}
+          </div>
         ))}
       </div>
       {Boolean(stickers?.length) && (

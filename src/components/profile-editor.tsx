@@ -5,7 +5,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition, type ChangeEvent, type FormEvent } from "react";
 import { saveProfile } from "@/app/profile/actions";
+import AlbumSwiper from "@/components/album-swiper";
 import Avatar from "@/components/avatar";
+import LoungeBackground from "@/components/lounge-background";
 import ProfileCard from "@/components/profile-card";
 import SongPicker from "@/components/song-picker";
 import type { Album } from "@/lib/albums";
@@ -17,6 +19,11 @@ import {
 import { createClient } from "@/lib/supabase/client";
 
 const field = "w-full rounded-xl border border-white/20 bg-white/[.06] px-4 py-2.5 text-base text-white placeholder:text-white/40 focus:border-pink-200 focus:outline-none";
+
+// Stable, so it only runs when the dialog appears.
+const openModal = (dialog: HTMLDialogElement | null) => {
+  if (dialog && !dialog.open) dialog.showModal();
+};
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -53,6 +60,7 @@ export default function ProfileEditor({ userId, initial, albums }: { userId: str
   const [emoji, setEmoji] = useState(() => splitBadge(initial.badge).emoji);
   const [error, setError] = useState("");
   const [uploading, setUploading] = useState(false);
+  const [swiping, setSwiping] = useState(false);
   const [saving, startSaving] = useTransition();
   const badgeText = splitBadge(profile.badge).text;
 
@@ -162,16 +170,34 @@ export default function ProfileEditor({ userId, initial, albums }: { userId: str
       </Section>
 
       <Section title="Favorite albums">
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
-          {albums.map(({ name, cover }) => (
-            <button key={name} type="button" aria-pressed={profile.favorite_albums.includes(name)} onClick={() => toggle("favorite_albums", name)} className="flex min-w-0 flex-col gap-1 rounded-xl border-2 border-transparent p-1 text-center text-xs aria-pressed:border-pink-200 aria-pressed:bg-pink-400/30">
-              <span className="relative block aspect-square w-full overflow-hidden rounded-lg bg-white/10">
-                {cover && <Image src={`/assets/albums/${cover}`} alt="" fill sizes="(min-width: 640px) 130px, 30vw" className="object-cover" />}
-              </span>
-              <span className="line-clamp-2 break-words">{name}</span>
-            </button>
-          ))}
-        </div>
+        {profile.favorite_albums.length ? (
+          <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+            {albums.filter(({ name }) => profile.favorite_albums.includes(name)).map(({ name, cover }) => (
+              <li key={name} className="flex min-w-0 flex-col gap-1 text-center text-xs">
+                <span className="relative block aspect-square w-full overflow-hidden rounded-lg bg-white/10">
+                  {cover && <Image src={`/assets/albums/${cover}`} alt="" fill sizes="(min-width: 640px) 130px, 30vw" className="object-cover" />}
+                </span>
+                <span className="line-clamp-2 break-words">{name}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-sm text-white/70">No favorites yet.</p>
+        )}
+        <button type="button" onClick={() => setSwiping(true)} className="min-h-11 rounded-xl border border-dashed border-white/40 text-sm">♥ Swipe to choose albums</button>
+        {swiping && (
+          <dialog ref={openModal} onClose={() => setSwiping(false)} aria-label="Choose your favorite albums" className="m-0 h-dvh max-h-none w-full max-w-none bg-[#14082e] text-white">
+            {/* The swiper paints each album's backdrop onto this. */}
+            <div data-backdrop className="relative isolate flex min-h-full flex-col items-center justify-center gap-3 overflow-hidden p-4 [text-shadow:0_1px_8px_rgba(0,0,0,.75)]">
+              <LoungeBackground />
+              <h2 className="text-xl font-semibold">Your favorite albums</h2>
+              <div className="w-full max-w-md">
+                <AlbumSwiper albums={albums} selected={profile.favorite_albums} onChange={(names) => set("favorite_albums", names)} />
+              </div>
+              <button type="button" onClick={() => setSwiping(false)} className="min-h-12 w-full max-w-xs shrink-0 rounded-xl bg-gradient-to-r from-pink-500 to-violet-500 font-medium">Done</button>
+            </div>
+          </dialog>
+        )}
       </Section>
 
       <Section title="Songs on repeat">
