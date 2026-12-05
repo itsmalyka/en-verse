@@ -17,7 +17,7 @@ export type Chat = {
 };
 
 export type MessageKind = "text" | "image" | "video" | "audio" | "sticker";
-export type Message = { id: number; chat_id: string; sender_id: string; body: string; created_at: string; kind: MessageKind; media_path: string | null; reply_to?: number | null };
+export type Message = { id: number; chat_id: string; sender_id: string; body: string; created_at: string; kind: MessageKind; media_path: string | null; reply_to?: number | null; note_id?: number | null };
 export type Reaction = { message_id: number; user_id: string; emoji: string };
 
 export const REACTIONS = ["❤️", "😂", "😮", "😢", "🔥", "👍"];

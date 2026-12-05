@@ -16,7 +16,7 @@ export default async function ProfilePage() {
         <h1 className="text-2xl font-semibold">Your profile</h1>
         <ProfileCard profile={profile} />
         <PhotoEditor profile={profile} userId={userId} />
-        <Link href="/welcome" className="rounded-xl bg-gradient-to-r from-pink-500 to-violet-500 px-4 py-3 text-center font-medium">
+        <Link href="/profile/edit" className="rounded-xl bg-gradient-to-r from-pink-500 to-violet-500 px-4 py-3 text-center font-medium">
           Edit profile
         </Link>
         <form action={signOut}>

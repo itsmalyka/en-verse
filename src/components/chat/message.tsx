@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { MENTION, preview, REACTIONS, type Message, type Reaction } from "@/lib/chat";
 import MessageMedia from "./media";
+import NoteQuote from "./note-quote";
 
 /** Message text, with @names of people in this chat picked out. */
 function Body({ text, usernames, me }: { text: string; usernames: Set<string>; me?: string }) {
@@ -55,6 +56,7 @@ export default function MessageRow({ message, userId, sender, usernames, myUsern
           <span className="block truncate text-white/70">{quote?.text ?? "Earlier message"}</span>
         </button>
       )}
+      {message.note_id && <NoteQuote noteId={message.note_id} userId={userId} onLoad={onLoad} />}
       <div className={`flex w-full items-center gap-1 ${mine ? "flex-row-reverse" : ""}`}>
         {message.media_path ? (
           <div className="flex min-w-0 max-w-[calc(100%-2.5rem)] flex-col items-start">

@@ -7,6 +7,7 @@ import { PERSON_COLUMNS } from "@/lib/chat";
 import { THEMES, themeOf, wallImageUrl, type WallNote } from "@/lib/wall";
 import { createClient } from "@/lib/supabase/client";
 import Note from "./note";
+import NoteReply from "./note-reply";
 
 const PAGE = 40;
 const TILTS = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2", "rotate-0"];
@@ -145,6 +146,7 @@ export default function Board({ userId }: { userId: string }) {
               </footer>
             </Note>
           </div>
+          {opened.note.author_id !== userId && <NoteReply key={opened.note.id} note={opened.note} />}
           <div className="mt-4 flex items-center justify-center gap-3">
             {opened.note.author_id === userId && (
               <button type="button" onClick={() => takeDown(opened.note)} className="h-11 rounded-full border border-white/30 bg-black/50 px-4 text-sm text-white">Take down</button>
