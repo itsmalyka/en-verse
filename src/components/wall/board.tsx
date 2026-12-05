@@ -22,7 +22,7 @@ export default function Board({ userId }: { userId: string }) {
 
   const load = useCallback(async () => {
     const supabase = createClient();
-    let query = supabase.from("wall_notes").select(`*, profiles(${PERSON_COLUMNS})`);
+    let query = supabase.from("wall_notes").select(`*, profiles!wall_notes_author_id_fkey(${PERSON_COLUMNS})`);
     if (filter) query = query.eq("theme", filter);
     const { data, error } = await query.order("id", { ascending: false }).limit(limit);
     if (error) return setError("Couldn't load the EN-board.");
