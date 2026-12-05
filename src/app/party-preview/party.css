@@ -8,7 +8,6 @@
 .party-scene,
 .party-castle,
 .party-dark,
-.party-win,
 .party-invite {
   position: absolute;
   inset: 0;
@@ -20,8 +19,8 @@
 
 .party-replay {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
   z-index: 10;
   padding: 6px 14px;
   border: 1px solid #ffffff55;
@@ -29,40 +28,6 @@
   background: #00000080;
   color: #fff;
   font-size: 13px;
-}
-
-/* ---------- Win ---------- */
-.party-win {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.win-rays {
-  position: absolute;
-  width: 160vmax;
-  aspect-ratio: 1;
-  background: repeating-conic-gradient(#fde68a55 0 8deg, transparent 8deg 20deg);
-  mask-image: radial-gradient(closest-side, #000, transparent);
-  animation: party-spin 12s linear infinite;
-}
-
-.win-title {
-  position: relative;
-  font-size: clamp(3rem, 13vw, 8rem);
-  font-weight: 900;
-  color: #fde047;
-  text-shadow: 0 6px 0 #b45309, 0 0 40px #fbbf24;
-  animation: party-pop 0.7s cubic-bezier(0.2, 1.6, 0.4, 1) both;
-}
-
-.confetti {
-  position: absolute;
-  top: -5%;
-  width: 9px;
-  height: 15px;
-  animation: party-confetti linear both;
 }
 
 /* ---------- Flicker and darkness ---------- */
@@ -73,16 +38,18 @@
 
 /* Kept to three flashes a second or fewer, which is safer for light-sensitive people. */
 .is-flicker .party-dark {
-  animation: party-flicker 2s steps(1) forwards;
+  animation: party-flicker 5s steps(1) forwards;
 }
 
 .party-castle {
   opacity: 0;
-  background: linear-gradient(#0d0221, #3b0a35 60%, #7a1030);
-  transition: opacity 1.6s;
+  background: linear-gradient(#020005, #12020d 50%, #4a0613);
+  transition: opacity 3s;
 }
 
-.is-castle .party-castle {
+.is-castle .party-castle,
+.is-invite .party-castle,
+.is-smoke .party-castle {
   opacity: 1;
 }
 
@@ -100,12 +67,30 @@
   width: clamp(80px, 18vmin, 180px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #fff1f2, #fda4af 60%, #e11d48);
-  box-shadow: 0 0 60px 20px #e11d4870;
+  background: radial-gradient(circle at 35% 35%, #ff8a80, #c1121f 55%, #5c0310);
+  box-shadow: 0 0 70px 24px #9d0a1c77;
+}
+
+.stars {
+  position: absolute;
+  inset: 0 0 45%;
+  background-image: radial-gradient(1px 1px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 60%, #fff, transparent), radial-gradient(1.5px 1.5px at 40% 80%, #fecdd3, transparent), radial-gradient(1px 1px at 90% 20%, #fff, transparent);
+  background-size: 170px 130px, 230px 170px, 310px 210px, 130px 190px;
+  opacity: 0.7;
+}
+
+.cloud {
+  position: absolute;
+  top: 6%;
+  left: -40%;
+  width: 180%;
+  height: 28%;
+  background: radial-gradient(closest-side, #2a0a2ccc, transparent) 15% 60% / 45% 50% no-repeat, radial-gradient(closest-side, #4a1240bb, transparent) 75% 40% / 55% 45% no-repeat;
+  animation: party-fog 20s ease-in-out infinite alternate;
 }
 
 .window {
-  fill: #fbbf24;
+  fill: #e0231f;
   animation: party-candle 2.6s ease-in-out infinite;
 }
 
@@ -125,31 +110,43 @@
   position: absolute;
   inset: auto -30% 0;
   height: 30%;
-  background: radial-gradient(ellipse at 30% 80%, #c4b5fd55, transparent 60%), radial-gradient(ellipse at 70% 90%, #fda4af44, transparent 60%);
+  background: radial-gradient(ellipse at 30% 80%, #7f6a9033, transparent 60%), radial-gradient(ellipse at 70% 90%, #9d0a1c33, transparent 60%);
   animation: party-fog 9s ease-in-out infinite alternate;
+}
+
+/* Upright screens: a shorter, wider castle so every tower stays in view. */
+@media (max-aspect-ratio: 1/1) {
+  .party-castle > svg:not(.bat) {
+    inset: auto auto 0 -40%;
+    width: 180%;
+    height: 62%;
+  }
 }
 
 /* ---------- Envelope ---------- */
 .party-invite {
+  z-index: 7;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 18px;
-  background: #00000055;
-  animation: party-fade 0.6s 1.2s both;
+  animation: party-dim 3.5s forwards;
 }
 
 .envelope-3d {
-  --w: min(86vw, 420px);
+  /* Limited by height too, so the opened letter still fits a sideways phone. */
+  --w: min(88vw, 440px, 64dvh);
   --h: calc(var(--w) * 0.64);
   position: relative;
+  flex: none;
   width: var(--w);
   height: var(--h);
   perspective: 900px;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition: translate 0.8s 0.5s;
-  animation: party-pop 0.7s 1.2s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+  animation: party-fly-in 4s cubic-bezier(0.25, 0.6, 0.3, 1) both;
 }
 
 /* Moves down to make room for the letter coming out of the top. */
@@ -166,29 +163,35 @@
   position: absolute;
 }
 
+/* The inside of the envelope: a dark red lining. */
 .env-back {
   inset: 0;
-  border-radius: 8px;
-  background: #d9d4cc;
-  box-shadow: 0 20px 50px #000a;
+  border-radius: 4px;
+  background: repeating-linear-gradient(45deg, #ffffff0d 0 2px, transparent 2px 9px), linear-gradient(#5f0b16, #8d1523);
+  box-shadow: 0 24px 50px #000b, 0 4px 10px #0008;
 }
 
 .env-front {
   inset: 0;
   z-index: 3;
-  border-radius: 8px;
-  background: linear-gradient(32deg, #fff 45%, #ece8e1);
-  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
 }
 
 .env-flap {
   inset: 0 0 auto;
   z-index: 4;
   height: 58%;
-  background: linear-gradient(#fff, #e7e2da);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform-origin: top;
   transition: transform 0.6s, z-index 0s 0.3s;
+}
+
+.env-flap svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 4px #3d2a1455);
 }
 
 .is-open .env-flap {
@@ -197,36 +200,32 @@
 }
 
 .env-seal {
-  top: 58%;
+  top: 56%;
   left: 50%;
   z-index: 5;
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
+  width: calc(var(--w) * 0.24);
+  aspect-ratio: 1;
   translate: -50% -50%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #ef4444, #7f1d1d);
-  color: #fecaca;
-  font: 700 26px Georgia, serif;
-  box-shadow: 0 3px 8px #0006;
+  filter: drop-shadow(0 4px 4px #0007);
   transition: opacity 0.3s, scale 0.3s;
 }
 
 .is-open .env-seal {
   opacity: 0;
-  scale: 1.6;
+  scale: 1.5;
 }
 
 .env-letter {
-  inset: 6% 5%;
+  inset: 6% 5% auto;
+  box-sizing: border-box;
+  height: 88%;
   z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 12px;
+  justify-content: flex-start;
+  gap: calc(var(--w) * 0.008);
+  padding: calc(var(--w) * 0.025);
   border: 3px double #991b1b;
   background: #fffaf0;
   color: #3f0a0a;
@@ -238,17 +237,18 @@
 
 .is-open .env-letter {
   visibility: visible;
-  translate: 0 -85%;
-  transition: translate 0.9s 0.6s, visibility 0s 0.3s;
+  height: 125%;
+  translate: 0 -58%;
+  transition: translate 0.9s 0.6s, height 0.9s 0.6s, visibility 0s 0.3s;
 }
 
 .env-small {
-  font-size: clamp(13px, 4vw, 18px);
+  font-size: calc(var(--w) * 0.043);
   font-style: italic;
 }
 
 .env-big {
-  font-size: clamp(19px, 6vw, 28px);
+  font-size: calc(var(--w) * 0.062);
   font-weight: 700;
   color: #991b1b;
   text-transform: uppercase;
@@ -256,7 +256,7 @@
 }
 
 .env-name {
-  font-size: clamp(34px, 11vw, 52px);
+  font-size: calc(var(--w) * 0.12);
   font-style: italic;
   color: #7f1d1d;
 }
@@ -274,21 +274,33 @@
 }
 
 /* ---------- Keyframes ---------- */
-@keyframes party-spin { to { rotate: 360deg; } }
-@keyframes party-pop { from { scale: 0.2; opacity: 0; } }
+@keyframes party-dim { to { background: #00000033; } }
+/* From the top corner, swaying as it drifts down to the middle. */
+@keyframes party-fly-in {
+  0% { transform: translate(60vw, -60dvh) rotate(38deg) scale(0.12); opacity: 0; }
+  12% { opacity: 1; }
+  45% { transform: translate(-8vw, -14dvh) rotate(-14deg) scale(0.5); }
+  75% { transform: translate(4vw, 2dvh) rotate(6deg) scale(0.88); }
+  100% { transform: none; }
+}
 @keyframes party-fade { from { opacity: 0; } }
-@keyframes party-confetti { to { translate: 40px 110dvh; rotate: 720deg; } }
 @keyframes party-flicker {
-  0% { opacity: 0.75; }
-  12% { opacity: 0.1; }
-  35% { opacity: 0.85; }
-  50% { opacity: 0.2; }
-  70% { opacity: 0.9; }
-  82% { opacity: 0.6; }
-  100% { opacity: 1; }
+  0% { opacity: 0.6; }
+  8% { opacity: 0.05; }
+  18% { opacity: 0.7; }
+  26% { opacity: 0.15; }
+  38% { opacity: 0.8; }
+  46% { opacity: 0.25; }
+  58% { opacity: 0.88; }
+  66% { opacity: 0.4; }
+  78% { opacity: 0.95; }
+  86% { opacity: 0.7; }
+  94%, 100% { opacity: 1; }
 }
 /* The darkness lifts as the castle fades in. */
-.is-castle .party-dark { animation: party-reveal 1.6s forwards; }
+.is-castle .party-dark,
+.is-invite .party-dark,
+.is-smoke .party-dark { animation: party-reveal 3s forwards; }
 @keyframes party-reveal { from { opacity: 1; } to { opacity: 0; } }
 @keyframes party-candle { 50% { opacity: 0.5; } }
 @keyframes party-fly { to { translate: calc(100vw + 160px) -60px; } }
@@ -297,8 +309,58 @@
 
 /* Without motion: the same story, with no flashing or flying. */
 @media (prefers-reduced-motion: reduce) {
-  .win-rays, .win-title, .window, .bat path, .fog, .party-hint, .envelope-3d { animation: none; }
-  .confetti, .bat { display: none; }
+  .window, .bat path, .fog, .cloud, .party-hint { animation: none; }
+  .bat { display: none; }
+  .envelope-3d { animation: party-fly-in 0.01s both; }
   .is-flicker .party-dark { animation: party-fade 2s reverse forwards; opacity: 1; }
   .envelope-3d, .env-flap, .env-letter, .is-open .env-letter { transition: none; }
+}
+
+/* Darkness closing in from the edges. */
+.party-castle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 60%, transparent 35%, #000000cc);
+  pointer-events: none;
+}
+
+.env-warning {
+  font-size: calc(var(--w) * 0.036);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #991b1b;
+}
+
+.party-accept {
+  position: absolute;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  padding: 11px 28px;
+  border: 1px solid #ff8a80;
+  border-radius: 999px;
+  background: linear-gradient(#9b0f1c, #4c050d);
+  color: #fff;
+  font: italic 700 17px Georgia, serif;
+  box-shadow: 0 0 24px #c1121f99;
+  animation: party-fade 0.8s 2s both;
+}
+
+/* The invitation sinks into the smoke. */
+.is-smoke .party-invite {
+  z-index: 5;
+  pointer-events: none;
+}
+
+.party-sound {
+  position: absolute;
+  top: calc(max(12px, env(safe-area-inset-top)) + 40px);
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 10;
+  padding: 6px 14px;
+  border: 1px solid #ffffff55;
+  border-radius: 999px;
+  background: #00000080;
+  color: #fff;
+  font-size: 13px;
 }

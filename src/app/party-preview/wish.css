@@ -1,0 +1,113 @@
+.wish {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  overflow: auto;
+  padding: 56px 16px 16px;
+  background: #12041aaa;
+  animation: wish-fade 0.6s both;
+}
+
+.polaroid {
+  /* Limited by height too, so it all fits a sideways phone. */
+  width: min(100%, 460px, max(240px, (100dvh - 230px) * 1.5));
+  margin: auto;
+  padding: 12px 12px 16px;
+  border-radius: 4px;
+  background: #fffdf8;
+  color: #3f0a2a;
+  text-align: center;
+  box-shadow: 0 24px 60px #000a;
+  rotate: -2deg;
+  animation: wish-drop 0.9s cubic-bezier(0.25, 1.4, 0.4, 1) both;
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.polaroid figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 0;
+  font-family: Georgia, serif;
+}
+
+.polaroid strong {
+  font-size: 26px;
+  font-style: italic;
+  color: #9d174d;
+}
+
+.polaroid small {
+  font-size: 11px;
+  opacity: 0.6;
+}
+
+.polaroid button,
+.wish-again {
+  padding: 9px 22px;
+  border-radius: 999px;
+  background: linear-gradient(#db2777, #86198f);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.wish-again {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  z-index: 8;
+}
+
+.wish-confetti {
+  position: fixed;
+  top: -5%;
+  z-index: 1;
+  width: 8px;
+  height: 14px;
+  pointer-events: none;
+  animation: wish-confetti linear both;
+}
+
+/* The smoke left behind by the candles. */
+.wish-puff {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  z-index: 8;
+  width: 40vmin;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #e5e0eacc, transparent);
+  pointer-events: none;
+  animation: wish-puff 1.4s ease-out both;
+}
+
+@keyframes wish-fade { from { opacity: 0; } }
+@keyframes wish-drop { from { translate: 0 -110dvh; rotate: 14deg; } }
+@keyframes wish-confetti { to { translate: 40px 110dvh; rotate: 720deg; } }
+@keyframes wish-puff { from { scale: 0.2; opacity: 1; } to { scale: 2.2; opacity: 0; translate: -50% -90%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroid { animation: none; }
+  .wish-confetti, .wish-puff { display: none; }
+}
+
+/* A sideways phone: tighter, so the button stays on screen. */
+@media (max-height: 500px) {
+  .wish { padding: 8px; }
+  .polaroid { width: min(100%, 380px); padding: 8px; }
+  .polaroid img { height: calc(100dvh - 170px); object-fit: cover; object-position: top; }
+  .polaroid figcaption { padding: 4px 0 6px; }
+  .polaroid strong { font-size: 20px; }
+  .polaroid span { font-size: 13px; }
+  .polaroid button { padding: 6px 18px; }
+}

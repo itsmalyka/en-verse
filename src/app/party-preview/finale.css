@@ -1,0 +1,201 @@
+.finale,
+.room,
+.smoke,
+.doorway,
+.beams,
+.haze {
+  position: absolute;
+  inset: 0;
+}
+
+.finale {
+  overflow: hidden;
+  animation: finale-in 1.2s both;
+}
+
+/* ---------- Black smoke ---------- */
+.smoke {
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.smoke span {
+  position: absolute;
+  bottom: -35vmax;
+  width: 60vmax;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #000 20%, #07050acc 55%, transparent);
+  animation: smoke-drift 7s ease-in-out infinite alternate;
+}
+
+/* Rises until it swallows the screen. */
+.smoke.is-thick span {
+  animation: smoke-swallow 3s ease-in both;
+}
+
+/* ---------- Castle doors ---------- */
+.doorway {
+  display: grid;
+  place-items: end center;
+  overflow: hidden;
+  perspective: 1200px;
+}
+
+/* The huge shadow is the stone wall around the opening. */
+.arch {
+  --w: min(80vw, 62dvh);
+  position: relative;
+  width: var(--w);
+  height: min(86dvh, calc(var(--w) * 1.5));
+  margin-bottom: 4dvh;
+  border-radius: 50% 50% 0 0 / 32% 32% 0 0;
+  box-shadow: 0 0 0 10px #2a1c28, 0 0 0 16px #0d070d, 0 0 0 200vmax #120b13;
+  perspective: 1000px;
+}
+
+.door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: repeating-linear-gradient(90deg, #0000 0 22px, #000a 22px 25px), linear-gradient(#3a1a14, #1c0a08);
+  animation: door-open 5s 1.5s cubic-bezier(0.45, 0, 0.35, 1) both;
+}
+
+.door-left {
+  left: 0;
+  transform-origin: left;
+  border-radius: 100% 0 0 0 / 32% 0 0 0;
+  --swing: 105deg;
+}
+
+.door-right {
+  right: 0;
+  transform-origin: right;
+  border-radius: 0 100% 0 0 / 0 32% 0 0;
+  --swing: -105deg;
+}
+
+.strap {
+  position: absolute;
+  inset: 35% 0 auto;
+  height: 14px;
+  background: radial-gradient(circle, #8a7a70 0 3px, transparent 4px) 0 0 / 26px 14px, #14100f;
+}
+
+.strap + .strap { top: 62%; }
+.strap + .strap + .strap { top: 86%; }
+
+.knocker {
+  position: absolute;
+  top: 48%;
+  width: 34px;
+  height: 34px;
+  border: 5px solid #8d6b2f;
+  border-radius: 50%;
+}
+
+.door-left .knocker { right: 12px; }
+.door-right .knocker { left: 12px; }
+
+/* Walking through the doorway. */
+.doorway.is-through {
+  pointer-events: none;
+  animation: walk-through 2.5s ease-in forwards;
+}
+
+/* ---------- Party room ---------- */
+.room {
+  overflow: hidden;
+  background: #1c0b18;
+}
+
+/* The room is bigger than the screen on purpose, keeping the photo's 3:2 shape. */
+.room-view {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.room-view:active {
+  cursor: grabbing;
+}
+
+.room svg {
+  display: block;
+  width: max(150dvh, 135vw);
+  height: max(100dvh, 90vw);
+  user-select: none;
+}
+
+.room-hint {
+  position: absolute;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #0008;
+  color: #fff;
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.guest {
+  animation: guest-sway 2.2s ease-in-out infinite alternate;
+}
+
+.bulb {
+  animation: bulb 1.8s ease-in-out infinite alternate;
+}
+
+.beams {
+  left: -50%;
+  right: -50%;
+  top: -60%;
+  bottom: 20%;
+  background: repeating-conic-gradient(from 0deg, #ffd6ff22 0 3deg, transparent 3deg 17deg);
+  mask-image: radial-gradient(closest-side, #000, transparent);
+  mix-blend-mode: screen;
+  animation: beam-turn 40s linear infinite;
+  pointer-events: none;
+}
+
+.haze {
+  background: radial-gradient(ellipse at 50% 20%, #ff9be033, transparent 55%), radial-gradient(ellipse at 100% 100%, #ff1f9a33, transparent 60%), radial-gradient(ellipse at 0 80%, #2fd8ff22, transparent 50%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+@keyframes finale-in { from { filter: brightness(0); } }
+@keyframes smoke-drift { to { translate: 14vw -6vh; scale: 1.25; } }
+@keyframes smoke-swallow { to { translate: 0 -75dvh; scale: 2.4; } }
+@keyframes door-open { to { transform: rotateY(var(--swing)); } }
+@keyframes walk-through { to { scale: 6; opacity: 0; visibility: hidden; } }
+@keyframes guest-sway { to { translate: 2px -2px; } }
+@keyframes bulb { to { opacity: 0.15; } }
+@keyframes beam-turn { to { rotate: 360deg; } }
+
+/* Inside the party the doorway smoke thins out. */
+.doorway.is-through ~ .smoke {
+  animation: smoke-clear 3s forwards;
+}
+
+@keyframes smoke-clear { to { opacity: 0; visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .smoke span, .guest, .bulb, .beams { animation: none; }
+  .door { animation-duration: 0.01s; }
+  .doorway.is-through { animation-duration: 0.01s; }
+}
+
+/* Thinner over the doors, so they can be seen opening. */
+.finale .smoke span {
+  opacity: 0.55;
+}
