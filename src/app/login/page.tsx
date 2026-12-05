@@ -20,7 +20,7 @@ const glass =
 
 export default function LoginPage() {
   return (
-    <main className="relative isolate flex min-h-dvh flex-1 flex-col items-center justify-between gap-3 overflow-hidden bg-[#0b0726] px-6 py-3 sm:gap-8 sm:px-5 sm:py-6 landscape-phone:gap-3 landscape-phone:py-3 font-sans text-white">
+    <main className="relative isolate flex min-h-dvh flex-1 flex-col items-center justify-between gap-3 overflow-hidden bg-[#0b0726] px-6 py-3 sm:gap-8 sm:px-5 sm:py-6 landscape-phone:gap-3 landscape-phone:py-3 keyboard-open:justify-center font-sans text-white">
       <Image
         src="/assets/backgrounds/login.png"
         alt=""
@@ -30,7 +30,7 @@ export default function LoginPage() {
       />
 
       {/* logo.png is a 900px square with wide empty margins; this box crops to the artwork. */}
-      <header className="relative aspect-[2/1] w-32 shrink-0 overflow-hidden sm:w-56 landscape-phone:w-28">
+      <header className="relative aspect-[2/1] w-32 shrink-0 overflow-hidden sm:w-56 landscape-phone:w-28 keyboard-open:w-24">
         <Image
           src="/assets/logo/logo.png"
           alt="en-verse"
@@ -42,7 +42,7 @@ export default function LoginPage() {
       </header>
 
       <div className="grid w-full max-w-5xl items-center gap-3 max-sm:max-w-xs sm:gap-6 lg:grid-cols-[1.2fr_1fr] landscape-phone:grid-cols-2 landscape-phone:gap-4">
-        <section className={`${glass} float rounded-3xl p-4 sm:rounded-[2rem] sm:p-12 lg:-rotate-2 landscape-phone:p-5`}>
+        <section className={`${glass} float rounded-3xl p-4 sm:rounded-[2rem] sm:p-12 lg:-rotate-2 landscape-phone:p-5 keyboard-open:hidden`}>
           <p className="text-[.6rem] uppercase tracking-[.14em] sm:text-xs sm:tracking-[.25em] text-pink-200">
             A little universe for ENGENEs
           </p>
@@ -60,7 +60,7 @@ export default function LoginPage() {
         <SignInCard glass={glass} />
       </div>
 
-      <footer className={`${glass} rounded-full px-3 py-1 text-[.65rem] text-white/70 sm:px-4 sm:py-1.5 sm:text-xs`}>
+      <footer className={`${glass} rounded-full px-3 py-1 text-[.65rem] text-white/70 sm:px-4 sm:py-1.5 sm:text-xs keyboard-open:hidden`}>
         Concept: welcome / sign-in screen
       </footer>
     </main>

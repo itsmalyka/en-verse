@@ -1,7 +1,10 @@
 @import "tailwindcss";
 
-/* A phone turned sideways: wide but very short. */
-@custom-variant landscape-phone (@media (orientation: landscape) and (max-height: 500px));
+/* A phone turned sideways: wide but very short. The minimum width matters,
+   because an open keyboard also leaves an upright phone wider than it is tall. */
+@custom-variant landscape-phone (@media (orientation: landscape) and (max-height: 500px) and (min-width: 560px));
+/* An upright phone with its keyboard open. */
+@custom-variant keyboard-open (@media (max-height: 500px) and (max-width: 559px));
 
 :root {
   --background: #ffffff;
