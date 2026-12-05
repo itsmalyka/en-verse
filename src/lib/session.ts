@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { PROFILE_COLUMNS, toProfile } from "./profile";
 import { isSupabaseConfigured } from "./supabase/env";
 import { createClient } from "./supabase/server";
@@ -6,6 +7,8 @@ import { createClient } from "./supabase/server";
 /** The signed-in user and their profile. Sends everyone else to /login. */
 export async function requireProfile() {
   if (!isSupabaseConfigured) redirect("/login");
+  // Supabase reads the clock to check the session, so this can't be prerendered.
+  await connection();
 
   const supabase = await createClient();
   const { data: auth } = await supabase.auth.getClaims();
