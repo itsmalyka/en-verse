@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Screen from "@/components/screen";
+import { getAlbums } from "@/lib/albums";
 import { requireProfile } from "@/lib/session";
 import WelcomeSteps from "./welcome-steps";
 
@@ -19,6 +20,7 @@ export default function WelcomePage() {
 // Also used to edit a finished profile, so it never redirects away.
 async function Welcome() {
   const { userId, profile, onboarded, savedStep } = await requireProfile();
+  const albums = await getAlbums();
   // Unfinished profiles resume where they stopped; edits start at the beginning.
-  return <WelcomeSteps userId={userId} initial={profile} startStep={onboarded ? 0 : savedStep} />;
+  return <WelcomeSteps albums={albums} userId={userId} initial={profile} startStep={onboarded ? 0 : savedStep} />;
 }

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import Avatar from "@/components/avatar";
+import { Bell, useUnread } from "@/components/chat/unread";
 import { CHAT_COLUMNS, PERSON_COLUMNS, partner, type Chat, type Person } from "@/lib/chat";
 import { createClient } from "@/lib/supabase/client";
 
@@ -36,6 +37,7 @@ export default function ChatList({ userId }: { userId: string }) {
   const [roomName, setRoomName] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const { counts } = useUnread();
 
   // Everything RLS lets this person see: their direct chats and all rooms.
   const load = useCallback(async () => {
@@ -120,6 +122,7 @@ export default function ChatList({ userId }: { userId: string }) {
             {[["chats", "Personal"], ["rooms", "Rooms"]].map(([key, label]) => (
               <button key={key} type="button" aria-pressed={tab === key} onClick={() => { setTab(key); setError(""); }} className="h-7 flex-1 rounded-md text-xs text-white/70 aria-pressed:bg-white/15 aria-pressed:text-white">
                 {label}
+                {chats?.some((c) => c.kind === (key === "rooms" ? "room" : "direct") && counts[c.id]) && <span aria-label="unread"> 🔔</span>}
               </button>
             ))}
           </div>
@@ -160,6 +163,7 @@ export default function ChatList({ userId }: { userId: string }) {
                     ) : (
                       person && <PersonRow person={person} />
                     )}
+                    <Bell count={counts[chat.id] ?? 0} className="ml-auto" />
                   </Link>
                 </li>
               );

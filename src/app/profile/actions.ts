@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { getAlbums } from "@/lib/albums";
 import { EMPTY_PROFILE, MEMBERS, STEP_FIELDS, profileError, toProfile, type Profile } from "@/lib/profile";
 import { createClient } from "@/lib/supabase/server";
 
@@ -13,6 +14,8 @@ async function signedIn() {
 }
 
 type Result = { error?: string };
+
+const albumNames = async () => (await getAlbums()).map((album) => album.name);
 
 // Stands in for the answers a person hasn't reached yet, so one step can be
 // checked with the same rules as a whole profile.
@@ -63,7 +66,9 @@ export async function saveStep(step: number, input: Profile): Promise<Result> {
 
   const values = Object.fromEntries(fields.map((key) => [key, profile[key]])) as Partial<Profile>;
   try {
-    const problem = profileError({ ...PLACEHOLDER, ...values });
+    // Only the album step needs the list.
+    const albums = fields.includes("favorite_albums") ? await albumNames() : [];
+    const problem = profileError({ ...PLACEHOLDER, ...values }, albums);
     if (problem) return { error: problem };
   } catch {
     return { error: "Something in your profile isn't valid." };
@@ -77,7 +82,7 @@ export async function saveProfile(input: Profile): Promise<Result> {
   const profile = clean(input);
   if (!profile) return { error: "Something in your profile isn't valid." };
   try {
-    const problem = profileError(profile);
+    const problem = profileError(profile, await albumNames());
     if (problem) return { error: problem };
   } catch {
     return { error: "Something in your profile isn't valid." };

@@ -12,6 +12,7 @@ import {
   ACCESSORIES, AVATARS, BADGE_EMOJIS, BADGE_TEXT_LIMIT, COLORS, ERAS, INTERESTS, MEMBERS, MEMBER_NICKNAMES,
   USERNAME_PATTERN, randomUsername, splitBadge, type Profile,
 } from "@/lib/profile";
+import type { Album } from "@/lib/albums";
 import { createClient } from "@/lib/supabase/client";
 
 const field =
@@ -90,7 +91,7 @@ function Group({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
-export default function WelcomeSteps({ userId, initial, startStep }: { userId: string; initial: Profile; startStep: number }) {
+export default function WelcomeSteps({ albums, userId, initial, startStep }: { albums: Album[]; userId: string; initial: Profile; startStep: number }) {
   const router = useRouter();
   const [step, setStep] = useState(() => Math.min(startStep, TITLES.length - 1));
   const [profile, setProfile] = useState(initial);
@@ -349,7 +350,7 @@ export default function WelcomeSteps({ userId, initial, startStep }: { userId: s
 
       {step === 4 && <MemberPicker label="There's always one who makes you question your loyalty. Who's yours?" selected={profile.bias_wreckers} onToggle={(m) => toggle("bias_wreckers", m)} />}
 
-      {step === 5 && <AlbumSwiper selected={profile.favorite_albums} onChange={(albums) => set("favorite_albums", albums)} />}
+      {step === 5 && <AlbumSwiper albums={albums} selected={profile.favorite_albums} onChange={(albums) => set("favorite_albums", albums)} />}
 
       {step === 6 && (
           <Group label="Which era had you hooked?">

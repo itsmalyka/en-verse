@@ -2,16 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Bell, useUnread } from "@/components/chat/unread";
 
 const TABS = [
   { href: "/home", label: "Lounge", icon: "✦" },
   { href: "/chats", label: "Chats", icon: "💬" },
-  { href: "/wall", label: "Wall", icon: "📌" },
+  { href: "/wall", label: "EN-board", icon: "📌" },
   { href: "/profile", label: "Profile", icon: "♡" },
 ];
 
 export default function AppNav() {
   const pathname = usePathname();
+  const unread = Object.values(useUnread().counts).reduce((sum, count) => sum + count, 0);
   // An open conversation takes the whole phone screen; it has its own back button.
   const inChat = pathname.startsWith("/chats/");
 
@@ -25,10 +27,11 @@ export default function AppNav() {
             key={href}
             href={href}
             aria-current={active ? "page" : undefined}
-            className={`flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 text-[0.7rem] transition md:min-h-12 md:flex-none md:flex-row md:justify-start md:gap-3 md:rounded-xl md:px-3 md:text-base ${active ? "text-pink-200 md:bg-white/10" : "text-white/60 hover:text-white"}`}
+            className={`relative flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 text-[0.7rem] transition md:min-h-12 md:flex-none md:flex-row md:justify-start md:gap-3 md:rounded-xl md:px-3 md:text-base ${active ? "text-pink-200 md:bg-white/10" : "text-white/60 hover:text-white"}`}
           >
             <span aria-hidden className="text-base leading-none md:text-xl">{icon}</span>
             {label}
+            {href === "/chats" && <Bell count={unread} className="absolute left-1/2 top-0.5 ml-1 md:static md:ml-auto" />}
           </Link>
         );
       })}

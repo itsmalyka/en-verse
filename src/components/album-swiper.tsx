@@ -2,18 +2,19 @@
 
 import Image from "next/image";
 import { useRef, useState, type PointerEvent } from "react";
-import { ALBUMS, ALBUM_COVERS } from "@/lib/profile";
+import type { Album } from "@/lib/albums";
 
 // How far a card has to be dragged before letting go counts as a swipe.
 const THRESHOLD = 80;
 
 /** A deck of albums: swipe right to add one to your favorites, left to pass. */
-export default function AlbumSwiper({ selected, onChange }: { selected: string[]; onChange: (albums: string[]) => void }) {
+export default function AlbumSwiper({ albums, selected, onChange }: { albums: Album[]; selected: string[]; onChange: (albums: string[]) => void }) {
   const [index, setIndex] = useState(0);
   const [drag, setDrag] = useState(0);
   const [leaving, setLeaving] = useState(0); // -1 left, 1 right, 0 staying
   const start = useRef<number | null>(null);
-  const album = ALBUMS[index];
+  const current = albums[index];
+  const album = current?.name;
 
   function decide(direction: 1 | -1) {
     if (leaving || !album) return;
@@ -56,7 +57,7 @@ export default function AlbumSwiper({ selected, onChange }: { selected: string[]
       <div className="relative aspect-[4/5] w-[min(75%,30dvh)]">
         {album ? (
           <>
-            {index + 1 < ALBUMS.length && <Cover album={ALBUMS[index + 1]} className="scale-95 opacity-50" />}
+            {index + 1 < albums.length && <Cover album={albums[index + 1]} className="scale-95 opacity-50" />}
             <div
               key={album}
               onPointerDown={down}
@@ -66,7 +67,7 @@ export default function AlbumSwiper({ selected, onChange }: { selected: string[]
               className={`absolute inset-0 cursor-grab touch-none select-none active:cursor-grabbing ${start.current === null ? "transition duration-250" : ""}`}
               style={{ transform: `translateX(${offset}px) rotate(${offset / 18}deg)`, opacity: leaving ? 0 : 1 }}
             >
-              <Cover album={album} />
+              <Cover album={current} />
               <span aria-hidden className="absolute left-3 top-3 -rotate-12 rounded-lg border-2 border-emerald-300 bg-black/60 px-2 py-1 font-bold text-emerald-300" style={{ opacity: Math.max(0, offset / THRESHOLD) }}>
                 LOVE ♥
               </span>
@@ -105,8 +106,7 @@ export default function AlbumSwiper({ selected, onChange }: { selected: string[]
   );
 }
 
-function Cover({ album, className = "" }: { album: string; className?: string }) {
-  const cover = ALBUM_COVERS[album];
+function Cover({ album: { name, cover }, className = "" }: { album: Album; className?: string }) {
   return (
     <span className={`absolute inset-0 flex flex-col overflow-hidden rounded-3xl border border-white/25 bg-[#1d0f3d] shadow-xl ${className}`}>
       <span className="relative block flex-1">
@@ -114,11 +114,11 @@ function Cover({ album, className = "" }: { album: string; className?: string })
           <Image src={`/assets/albums/${cover}`} alt="" fill loading="eager" draggable={false} sizes="260px" className="object-cover" />
         ) : (
           <span aria-hidden className="flex size-full items-center justify-center bg-gradient-to-br from-indigo-900 via-violet-800 to-pink-700 p-3 text-center text-xl font-semibold uppercase tracking-widest">
-            {album}
+            {name}
           </span>
         )}
       </span>
-      <span className="block px-2 py-2 text-center font-semibold">{album}</span>
+      <span className="block px-2 py-2 text-center font-semibold">{name}</span>
     </span>
   );
 }

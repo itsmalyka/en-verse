@@ -14,21 +14,6 @@ export const MEMBER_NICKNAMES: Record<string, string> = {
   "Ni-ki": "Nishimura-Manimura",
 };
 
-export const ALBUMS = [
-  "Border: Day One", "Border: Carnival", "Dimension: Dilemma", "Dimension: Answer", "Manifesto: Day 1",
-  "Dark Blood", "Orange Blood", "Memorabilia", "Romance: Untold", "Desire: Unleash", "The Sin: Vanish",
-];
-
-// Files in public/assets/albums. Albums without one get a drawn cover.
-export const ALBUM_COVERS: Record<string, string> = {
-  "Manifesto: Day 1": "MANIFESTO DAY 1.jpeg",
-  "Dark Blood": "Dark Blood.jpeg",
-  "Orange Blood": "Orange Blood.jpeg",
-  Memorabilia: "Memorabilia.jpeg",
-  "Romance: Untold": "Romance Untold.jpeg",
-  "Desire: Unleash": "Desire Unleash.jpeg",
-};
-
 export const ERAS = ["Border", "Dimension", "Manifesto", "Blood", "Romance", "Desire", "The Sin"];
 
 export const INTERESTS = ["Chatting", "Gaming", "Music", "Fan art", "Streaming", "Photocards", "Dance covers", "Fan fiction"];
@@ -119,7 +104,7 @@ export const STEP_FIELDS: (keyof Profile)[][] = [
 ];
 
 /** Returns what's wrong with a profile, or null if it can be saved. */
-export function profileError(p: Profile): string | null {
+export function profileError(p: Profile, albums: string[] = []): string | null {
   const within = (list: string[], allowed: string[]) => list.every((item) => allowed.includes(item));
   const optional = (value: string, allowed: string[]) => !value || allowed.includes(value);
 
@@ -135,7 +120,7 @@ export function profileError(p: Profile): string | null {
     !ACCESSORIES.includes(p.accessory) ||
     !COLORS.includes(p.color) ||
     !within(p.bias_wreckers, MEMBERS) ||
-    !within(p.favorite_albums, ALBUMS) ||
+    !within(p.favorite_albums, albums) ||
     !optional(p.favorite_era, ERAS) ||
     !within(p.interests, INTERESTS)
   ) {

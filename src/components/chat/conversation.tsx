@@ -2,10 +2,13 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Avatar from "@/components/avatar";
+import { useUnread } from "@/components/chat/unread";
 import { CHAT_COLUMNS, partner, type Chat, type Message } from "@/lib/chat";
 import { createClient } from "@/lib/supabase/client";
+import Composer from "./composer";
+import MessageMedia from "./media";
 
 // Adds messages without duplicates, oldest first.
 const merge = (current: Message[], incoming: Message[]) =>
@@ -15,10 +18,11 @@ export default function Conversation({ chatId, userId }: { chatId: string; userI
   const router = useRouter();
   const [chat, setChat] = useState<Chat | null>();
   const [messages, setMessages] = useState<Message[]>([]);
-  const [text, setText] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const bottom = useRef<HTMLDivElement>(null);
+  const toBottom = () => bottom.current?.scrollIntoView({ block: "end" });
+  const { markRead } = useUnread();
   const member = chat?.chat_members.some((m) => m.user_id === userId) ?? false;
 
   const loadChat = useCallback(async () => {
@@ -65,18 +69,15 @@ export default function Conversation({ chatId, userId }: { chatId: string; userI
     bottom.current?.scrollIntoView({ block: "end" });
   }, [messages.length]);
 
-  async function send(event: FormEvent) {
-    event.preventDefault();
-    const body = text.trim();
-    if (!body || busy) return;
-    setBusy(true);
-    setError("");
-    const { data, error } = await createClient().from("messages").insert({ chat_id: chatId, body }).select().single();
-    setBusy(false);
-    if (error) return setError("Message not sent. Try again.");
-    setText("");
-    setMessages((current) => merge(current, [data as Message]));
-  }
+  // Messages count as read once they are on a visible screen.
+  const latest = messages.at(-1)?.id;
+  useEffect(() => {
+    if (!member || !latest) return;
+    const read = () => { if (document.visibilityState === "visible") markRead(chatId); };
+    read();
+    document.addEventListener("visibilitychange", read);
+    return () => document.removeEventListener("visibilitychange", read);
+  }, [chatId, member, latest, markRead]);
 
   async function join() {
     setBusy(true);
@@ -136,9 +137,13 @@ export default function Conversation({ chatId, userId }: { chatId: string; userI
                   {!mine && chat.kind === "room" && (
                     <span className="px-2 text-xs text-white/60">{people.get(message.sender_id)?.display_name ?? "Left the room"}</span>
                   )}
-                  <p className={`max-w-[80%] whitespace-pre-wrap break-words rounded-2xl px-3 py-1.5 text-sm ${mine ? "bg-gradient-to-r from-pink-500 to-violet-500" : "bg-white/15"}`}>
-                    {message.body}
-                  </p>
+                  {message.media_path ? (
+                    <MessageMedia message={message} userId={userId} onLoad={toBottom} />
+                  ) : (
+                    <p className={`max-w-[80%] whitespace-pre-wrap break-words rounded-2xl px-3 py-1.5 text-sm ${mine ? "bg-gradient-to-r from-pink-500 to-violet-500" : "bg-white/15"}`}>
+                      {message.body}
+                    </p>
+                  )}
                   <time dateTime={message.created_at} className="px-2 text-[0.65rem] text-white/40">
                     {new Date(message.created_at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
                   </time>
@@ -147,13 +152,8 @@ export default function Conversation({ chatId, userId }: { chatId: string; userI
             })}
             <div ref={bottom} />
           </ol>
-          <form onSubmit={send} className="border-t border-white/10 bg-[#14082e]/70 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-xl">
-            {error && <p role="alert" className="pb-1 text-center text-sm text-pink-200">{error}</p>}
-            <div className="flex gap-2">
-              <input value={text} onChange={(e) => setText(e.target.value)} maxLength={2000} aria-label="Message" placeholder="Message" autoComplete="off" enterKeyHint="send" className="h-9 min-w-0 flex-1 rounded-full border border-white/20 bg-white/[.06] px-3 text-base placeholder:text-sm placeholder:text-white/40 focus:border-pink-200 focus:outline-none" />
-              <button type="submit" disabled={busy || !text.trim()} aria-label="Send" className="size-9 shrink-0 rounded-full bg-gradient-to-br from-pink-500 to-violet-500 text-base disabled:opacity-50">➤</button>
-            </div>
-          </form>
+          {error && <p role="alert" className="pb-1 text-center text-sm text-pink-200">{error}</p>}
+          <Composer chatId={chatId} userId={userId} onSent={(message) => setMessages((current) => merge(current, [message]))} />
         </>
       )}
     </>
