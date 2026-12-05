@@ -4,7 +4,7 @@ import type { AlbumTheme } from "@/lib/album-themes";
 const spread = (i: number, step: number) => (i * step) % 100;
 
 /** The themed backdrop with its slowly moving shapes. */
-export function Backdrop({ theme, opacity }: { theme: AlbumTheme; opacity: number }) {
+export function Backdrop({ theme, opacity }: { theme: Pick<AlbumTheme, "colors" | "accent" | "glyphs" | "motion">; opacity: number }) {
   return (
     <div
       aria-hidden
