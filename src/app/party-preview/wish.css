@@ -103,3 +103,24 @@
   .polaroid small { margin-top: 0; font-size: 12px; }
   .polaroid button { padding: 6px 18px; }
 }
+
+/* Square and upright photos: shown whole, as large as the screen's height allows. */
+.polaroid.is-tall {
+  width: min(100%, 420px);
+}
+
+.polaroid.is-tall img {
+  height: auto;
+  max-height: calc(100dvh - 240px);
+  object-fit: contain;
+}
+
+@media (max-height: 500px) {
+  .polaroid.is-tall img { height: auto; max-height: calc(100dvh - 150px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .polaroid.is-rolling { animation: wish-roll 1.2s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+}
+
+@keyframes wish-roll { from { translate: -110vw 0; rotate: -722deg; } }

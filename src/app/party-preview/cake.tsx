@@ -43,11 +43,15 @@ export default function Cake({ onDone }: { onDone: () => void }) {
   const blown = count === 0;
 
   useEffect(() => {
-    if (blown) return;
+    // A moment to enjoy the smoke, then on to what happens next.
+    if (blown) {
+      const next = setTimeout(onDone, 4000);
+      return () => clearTimeout(next);
+    }
     // The first number waits longer, to give the cake a moment on its own.
     const timer = setTimeout(() => setCount(count - 1), count === 3 ? 3000 : 1200);
     return () => clearTimeout(timer);
-  }, [count, blown]);
+  }, [count, blown, onDone]);
 
   return (
     <div className={`cake-scene ${blown ? "is-blown" : ""}`} role="dialog" aria-modal="true" aria-label="Your birthday cake">
@@ -55,7 +59,7 @@ export default function Cake({ onDone }: { onDone: () => void }) {
       <p className="cake-heading">{blown ? "Happy birthday! 🎉" : "Make a wish…"}</p>
 
       <div className="cake-stage">
-        <svg viewBox="0 0 553 495" role="img" aria-label={blown ? "A birthday cake with its candles blown out" : "A birthday cake with six burning candles"}>
+        <svg viewBox="0 0 553 495" role="img" aria-label={blown ? "Mercy's birthday cake with its candles blown out" : "Mercy's birthday cake with six burning candles"}>
           <defs>
             <linearGradient id="icing" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0" stopColor="#8d6a70" />
@@ -94,7 +98,6 @@ export default function Cake({ onDone }: { onDone: () => void }) {
           {/* The top, its chocolate edge and piped cream. */}
           <ellipse cx="310" cy="234" rx="198" ry="80" fill="#2a0d14" />
           <ellipse cx="310" cy="230" rx="188" ry="72" fill="url(#frosting)" />
-          <path d="M214 262 L200 272 L232 284 L330 270 M214 262 L250 232" stroke="#8f2a12" strokeOpacity="0.5" fill="none" />
           {ring(310, 232, 188, 74, 50).map((at) => <Cream key={at[2]} at={at} r={at[1] > 232 ? 11 : 8} />)}
 
           {CHERRIES.map(([x, y]) => (
@@ -104,6 +107,20 @@ export default function Cake({ onDone }: { onDone: () => void }) {
               <ellipse cx={x - 6} cy={y - 7} rx="5" ry="3" fill="#ffffffaa" />
             </g>
           ))}
+
+          {/* The message, in white icing on the clear front half of the top. */}
+          <g
+            fill="#fffaf0"
+            stroke="#7a1f10"
+            strokeWidth="3"
+            paintOrder="stroke"
+            textAnchor="middle"
+            fontFamily="'Segoe Script', 'Snell Roundhand', 'Dancing Script', cursive"
+            fontWeight="700"
+          >
+            <text x="291" y="271" fontSize="18">Happy Birthday</text>
+            <text x="291" y="290" fontSize="21">Mercy</text>
+          </g>
 
           {CANDLES.map(([bx, by, x, y, striped], i) => (
             <g key={bx}>
@@ -140,11 +157,7 @@ export default function Cake({ onDone }: { onDone: () => void }) {
       </div>
 
       <div className="cake-foot" aria-live="assertive">
-        {blown ? (
-          <button type="button" autoFocus onClick={onDone}>
-            Back to the party
-          </button>
-        ) : (
+        {!blown && (
           <span key={count} className="count">
             {count}
           </span>

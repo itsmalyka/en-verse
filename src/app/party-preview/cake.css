@@ -62,14 +62,6 @@
   animation: count-pop 1.1s ease-out both;
 }
 
-.cake-foot button {
-  padding: 11px 26px;
-  border-radius: 999px;
-  background: linear-gradient(#db2777, #86198f);
-  font-weight: 700;
-  animation: cake-in 0.8s 1.8s both;
-}
-
 .flame {
   transform-box: fill-box;
   transform-origin: 50% 80%;
