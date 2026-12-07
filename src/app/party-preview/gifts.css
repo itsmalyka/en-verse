@@ -1,0 +1,520 @@
+.gifts {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding: 56px 12px 14px;
+  background: linear-gradient(#07020a, #1b0410 55%, #0a0307);
+  color: #fff;
+  animation: gifts-in 0.8s both;
+}
+
+.gifts-back {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  z-index: 6;
+  padding: 6px 14px;
+  border: 1px solid #ffffff55;
+  border-radius: 999px;
+  background: #00000080;
+  font-size: 13px;
+}
+
+/* ---------- The room ---------- */
+.room-back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  /* Dark red wallpaper with a faint pattern. */
+  background:
+    radial-gradient(circle at 50% 30%, #6d0f2a55, transparent 60%),
+    repeating-linear-gradient(60deg, #0000 0 22px, #ffffff06 22px 23px),
+    repeating-linear-gradient(120deg, #0000 0 22px, #ffffff06 22px 23px);
+}
+
+.window-arch {
+  position: absolute;
+  top: 9%;
+  left: 50%;
+  width: clamp(150px, 34vw, 300px);
+  height: clamp(190px, 44dvh, 400px);
+  translate: -50% 0;
+  border: 7px solid #2b1219;
+  border-bottom-width: 0;
+  border-radius: 999px 999px 0 0;
+  outline: 2px solid #8a6a25;
+  outline-offset: 1px;
+  background:
+    linear-gradient(90deg, #0000 48%, #2b1219 48% 52%, #0000 52%),
+    linear-gradient(#0000 55%, #2b1219 55% 57%, #0000 57%),
+    linear-gradient(#0f0418, #2a0a28 70%, #4a0a1c);
+  overflow: hidden;
+}
+
+.window-moon {
+  position: absolute;
+  top: 18%;
+  right: 16%;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff8a80, #c1121f 55%, #5c0310);
+  box-shadow: 0 0 40px 14px #9d0a1c88;
+}
+
+.curtain {
+  position: absolute;
+  top: 0;
+  bottom: 22%;
+  width: clamp(44px, 13vw, 170px);
+  background:
+    repeating-linear-gradient(90deg, #00000066 0 5px, #ffffff0d 5px 9px, #0000 9px 24px),
+    linear-gradient(#5c0a1f, #2a0410);
+  box-shadow: 0 0 30px #000;
+}
+
+.curtain-left {
+  left: 0;
+  border-radius: 0 0 60% 0 / 0 0 14% 0;
+}
+
+.curtain-right {
+  right: 0;
+  border-radius: 0 0 0 60% / 0 0 14% 0;
+}
+
+.gifts-lights {
+  position: absolute;
+  inset: 14% 0 auto;
+  display: flex;
+  justify-content: space-around;
+}
+
+.gifts-lights i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffb347;
+  box-shadow: 0 0 10px 3px #ff7a2e;
+  animation: gifts-twinkle 2.2s ease-in-out infinite alternate;
+}
+
+.gifts-lights i:nth-child(odd) { translate: 0 14px; }
+
+/* ---------- Hanging decorations ---------- */
+.hangings {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hangings svg {
+  display: block;
+  flex: none;
+  width: clamp(520px, 100vw, 980px);
+  height: auto;
+  filter: drop-shadow(0 8px 10px #000a);
+}
+
+.swing {
+  transform-box: view-box;
+  transform-origin: 20px 0;
+  animation: bat-swing 3.4s ease-in-out infinite alternate;
+}
+
+.dangle {
+  animation: ribbon-sway 3s ease-in-out infinite alternate;
+}
+
+.balloons svg {
+  position: absolute;
+  width: clamp(32px, 8vw, 62px);
+  height: auto;
+  filter: drop-shadow(0 6px 6px #0009);
+  animation: balloon-bob 4s ease-in-out infinite alternate;
+}
+
+/* ---------- The table ---------- */
+.gifts-table {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 920px);
+  min-height: 0;
+  margin-top: clamp(96px, 24vw, 230px);
+}
+
+.cloth {
+  position: absolute;
+  inset: 10% -2% 2%;
+  display: flex;
+  flex-direction: column;
+  filter: drop-shadow(0 20px 26px #000);
+}
+
+/* The top of the table, with a red runner down the middle. */
+.cloth-top {
+  height: 46%;
+  border-radius: 10px 10px 0 0;
+  border-top: 4px solid #d9b45a;
+  background:
+    linear-gradient(90deg, #0000 8%, #5c0a1f 8% 92%, #0000 92%),
+    linear-gradient(#2a1018, #12060b);
+  box-shadow: inset 0 14px 22px #ffffff0f;
+}
+
+/* The front: black velvet in folds, with a gold and lace edge. */
+.cloth-front {
+  position: relative;
+  flex: 1;
+  border-radius: 0 0 34px 34px;
+  background:
+    repeating-linear-gradient(90deg, #00000070 0 6px, #ffffff0b 6px 10px, #0000 10px 30px),
+    linear-gradient(#150609, #080204);
+}
+
+.cloth-front::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: #d9b45a;
+}
+
+.cloth-front::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 18px;
+  background:
+    radial-gradient(circle at 50% 0, #0a0306 8px, #0000 9px) 0 0 / 22px 18px repeat-x,
+    radial-gradient(circle at 50% 0, #d9b45a 10px, #0000 11px) 0 0 / 22px 18px repeat-x;
+  rotate: 180deg;
+}
+
+.petals {
+  position: absolute;
+  inset: 10% -2% 2%;
+  pointer-events: none;
+}
+
+.petals i {
+  position: absolute;
+  width: 9px;
+  height: 12px;
+  border-radius: 60% 0 60% 40%;
+  box-shadow: inset -1px -2px 3px #0006;
+}
+
+.candelabra,
+.goblets {
+  position: absolute;
+  top: 6%;
+  height: auto;
+  filter: drop-shadow(0 4px 5px #000a);
+}
+
+.candelabra { left: 1%; width: clamp(42px, 9vw, 86px); }
+.goblets { right: 1%; width: clamp(48px, 10vw, 96px); }
+
+.flame-svg {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: gifts-flame 0.5s ease-in-out infinite alternate;
+}
+
+.gifts-row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px clamp(6px, 2.4vw, 22px);
+  max-width: min(100%, 900px);
+  margin-top: -14%;
+}
+
+.gifts-row li {
+  rotate: var(--tilt);
+}
+
+.gifts-row li button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: clamp(62px, 18vw, 92px);
+  transition: translate 0.2s;
+}
+
+.gifts-row li button:hover,
+.gifts-row li button:focus-visible {
+  translate: 0 -8px;
+}
+
+.tag {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 56%;
+  aspect-ratio: 1;
+  margin-bottom: -10%;
+  border: 2.5px solid;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fff, #f3e8ff 60%, #d8b4fe);
+  box-shadow: 0 5px 12px #000b, 0 0 14px currentColor;
+  font: 700 22px Georgia, serif;
+  animation: gifts-bob 3s ease-in-out infinite alternate;
+}
+
+.tag img { object-fit: cover; }
+
+.giftbox {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 4px 6px #000a);
+}
+
+.giftbox.is-big {
+  width: min(70vw, 260px);
+}
+
+.gift-name {
+  margin-top: 2px;
+  padding: 1px 9px;
+  border: 1px solid #d9b45a66;
+  border-radius: 999px;
+  background: #000c;
+  color: #f6e3b0;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.is-shaking {
+  animation: gifts-shake 0.5s;
+}
+
+.gifts-hint {
+  position: relative;
+  min-height: 1.4em;
+  margin-top: 4px;
+  font-size: 14px;
+  color: #ffe4d0;
+  text-shadow: 0 1px 6px #000;
+}
+
+/* ---------- Opening ---------- */
+.unwrap {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: 16px;
+}
+
+.unwrap-dim {
+  position: absolute;
+  inset: 0;
+  background: #07020af0;
+  animation: gifts-in 0.5s both;
+}
+
+.opening {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.opening .giftbox {
+  animation: box-hop 0.5s 0.3s ease-in-out 2;
+}
+
+.opening .lid {
+  animation: lid-off 1s 0.9s cubic-bezier(0.3, 0, 0.2, 1) forwards;
+}
+
+.opening .bow {
+  animation: bow-spin 0.9s 0.5s ease-in-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.beam {
+  position: absolute;
+  bottom: 45%;
+  width: 70%;
+  height: 160%;
+  background: linear-gradient(#ff6b7acc, transparent);
+  clip-path: polygon(30% 100%, 70% 100%, 100% 0, 0 0);
+  opacity: 0;
+  animation: beam 1.3s 1s ease-out forwards;
+}
+
+.spark {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: #ffd9a0;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 0;
+  animation: spark 1.2s ease-out forwards;
+}
+
+/* ---------- Jake's gift ---------- */
+.reveal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: min(100%, 360px);
+  animation: reveal-up 0.7s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+
+.turntable {
+  position: relative;
+  width: min(86vw, 340px, 36dvh * 1.36);
+}
+
+.turntable svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.turntable .spin {
+  animation: record-spin 1.8s linear infinite;
+}
+
+.turntable .tonearm {
+  transform-box: view-box;
+  transform-origin: 262px 60px;
+  animation: arm-sway 5s ease-in-out infinite alternate;
+}
+
+.turntable .led {
+  animation: gifts-twinkle 1.6s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 4px #ff3b3b);
+}
+
+.turntable .note {
+  position: absolute;
+  top: 18%;
+  color: #f3d9a0;
+  font-size: 22px;
+  opacity: 0;
+  animation: note-up 3.2s ease-out infinite;
+}
+
+.note-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 16px 20px 18px;
+  border: 1px solid #8f0f1d;
+  border-radius: 6px;
+  background: #fffaf0 repeating-linear-gradient(#0000 0 25px, #8f0f1d14 25px 26px);
+  box-shadow: 0 16px 36px #000a;
+  color: #3a1236;
+  text-align: center;
+  font-family: Georgia, serif;
+  rotate: -1.5deg;
+}
+
+.note-card strong {
+  font-size: 22px;
+  font-style: italic;
+  color: #8f0f1d;
+}
+
+.note-card p {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.play {
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: linear-gradient(#1ed760, #14a14a);
+  color: #04210f;
+  font: 800 15px Arial, sans-serif;
+  box-shadow: 0 6px 16px #1ed76055;
+  text-decoration: none;
+}
+
+.reveal-close {
+  padding: 6px 16px;
+  border: 1px solid #ffffff66;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+@keyframes gifts-in { from { opacity: 0; } }
+@keyframes gifts-twinkle { to { opacity: 0.35; scale: 0.7; } }
+@keyframes gifts-bob { to { translate: 0 -5px; } }
+@keyframes gifts-shake { 20%, 60% { translate: -5px 0; rotate: -4deg; } 40%, 80% { translate: 5px 0; rotate: 4deg; } }
+@keyframes gifts-flame { to { scale: 0.88 1.1; } }
+@keyframes bat-swing { from { rotate: -9deg; } to { rotate: 9deg; } }
+@keyframes ribbon-sway { to { translate: 6px 0; } }
+@keyframes balloon-bob { to { translate: 0 -12px; rotate: 2deg; } }
+@keyframes box-hop { 50% { translate: 0 -16px; } }
+@keyframes lid-off { to { translate: -70px -150px; rotate: -24deg; opacity: 0; } }
+@keyframes bow-spin { 50% { scale: 1.25; } }
+@keyframes beam { 30% { opacity: 1; } to { opacity: 0.5; } }
+@keyframes spark { 0% { translate: 0 0; opacity: 1; scale: 0.4; } to { translate: var(--x) var(--y); opacity: 0; scale: 1.3; } }
+@keyframes reveal-up { from { translate: 0 60px; scale: 0.6; opacity: 0; } }
+@keyframes record-spin { to { rotate: 360deg; } }
+@keyframes arm-sway { to { rotate: 0.9deg; } }
+@keyframes note-up { 0% { translate: 0 20px; opacity: 0; } 20% { opacity: 1; } to { translate: 14px -90px; opacity: 0; rotate: 20deg; } }
+
+/* Upright phones: start below the Replay and sound buttons. */
+@media (max-width: 559px) {
+  .gifts { padding-top: 92px; }
+  .gifts-table { margin-top: 96px; }
+  /* Two rows of gifts, so the table top is deeper and both rows stand on it. */
+  .cloth-top { height: 66%; }
+  .candelabra, .goblets { top: 3%; }
+  .hangings { top: 52px; }
+}
+
+/* A short, wide screen: the table is one row, and the note sits beside the record player. */
+@media (max-height: 500px) {
+  .gifts { padding-top: 44px; }
+  .hangings svg { width: 560px; }
+  .window-arch { height: 120px; }
+  .gifts-table { margin-top: 112px; }
+  .gifts-row li button { width: clamp(54px, 10vw, 80px); }
+  .gifts-row { flex-wrap: nowrap; margin-top: -18%; }
+  .reveal { flex-direction: row; flex-wrap: wrap; justify-content: center; width: min(100%, 700px); }
+  .turntable { width: min(44vw, 250px, 56dvh * 1.36); }
+  .note-card { width: min(100%, 300px); padding: 10px 14px; }
+  .note-card p { font-size: 14px; }
+  .giftbox.is-big { width: min(50vh, 200px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gifts-lights i, .tag, .flame-svg, .swing, .dangle, .balloons svg, .turntable .spin, .turntable .tonearm,
+  .turntable .led, .turntable .note, .opening .giftbox, .opening .bow, .is-shaking { animation: none; }
+  .turntable .note { display: none; }
+  .opening .lid { animation-duration: 0.01s; }
+  .reveal { animation: none; }
+}
