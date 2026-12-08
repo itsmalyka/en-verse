@@ -698,3 +698,15 @@
   .pb-count { animation: none; }
   .pb-flash { animation-duration: 0.2s; }
 }
+
+.pb-sound {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 3;
+  padding: 3px 9px;
+  border: 1px solid #ffffff44;
+  border-radius: 999px;
+  background: #0006;
+  font-size: 13px;
+}

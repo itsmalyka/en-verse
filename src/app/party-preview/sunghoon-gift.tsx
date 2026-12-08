@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useRef, useState, type PointerEvent } from "react";
+import { GiftSong, useSong } from "./gift-song";
 import "./sunghoon-gift.css";
 
 // One beat of the story per picture, in the order of the files 1 to 6.
@@ -14,56 +15,16 @@ const BEATS = [
 
 const CONTRACT = 6;
 
-const SONG = "/assets/audios/oneandonly.mp3";
-
-// Plays "One and Only" while the gift is open. The party music is paused
-// meanwhile, and picks up again when the gift closes.
-function useSong() {
-  const audio = useRef<HTMLAudioElement>(null);
-  const [playing, setPlaying] = useState(false);
-
-  useEffect(() => {
-    const player = audio.current;
-    if (!player) return;
-    const others = [...document.querySelectorAll("audio")].filter((a) => a !== player && !a.paused);
-    others.forEach((a) => a.pause());
-    // The gift was opened with a tap, so this is allowed; if not, the button below starts it.
-    player.play().catch(() => {});
-
-    let resume = false;
-    function onVisibility() {
-      if (!player) return;
-      if (document.hidden) {
-        resume = !player.paused;
-        player.pause();
-      } else if (resume) {
-        player.play().catch(() => {});
-      }
-    }
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      document.removeEventListener("visibilitychange", onVisibility);
-      player.pause();
-      others.forEach((a) => a.play().catch(() => {}));
-    };
-  }, []);
-
-  return { audio, playing, setPlaying };
-}
-
 export default function SunghoonGift({ onClose }: { onClose: () => void }) {
   const [step, setStep] = useState(0);
-  const { audio, playing, setPlaying } = useSong();
+  const song = useSong("/assets/audios/oneandonly.mp3");
 
   return (
     <div className="sg" data-step={step}>
-      <audio ref={audio} src={SONG} preload="auto" loop onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       <button type="button" className="sg-exit" onClick={onClose}>
         Back to the table
       </button>
-      <button type="button" className="sg-sound" onClick={() => (playing ? audio.current?.pause() : audio.current?.play())}>
-        {playing ? "🔊" : "🔇"}
-      </button>
+      <GiftSong song={song} className="sg-sound" />
       {step < CONTRACT ? (
         <Beat key={step} beat={BEATS[step]} index={step} onNext={() => setStep(step + 1)} />
       ) : (

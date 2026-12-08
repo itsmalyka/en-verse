@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { GiftSong, useSong } from "./gift-song";
 import "./sunoo-pb.css";
 
 // ---------- The photo strip ----------
@@ -235,6 +236,7 @@ export default function SunooGift({ onClose }: { onClose: () => void }) {
   const [step, setStep] = useState<Step>("camera");
   const [frame, setFrame] = useState<FrameId>("noir");
   const [photos, setPhotos] = useState<(string | null)[]>([null, null, null]);
+  const song = useSong("/assets/audios/lostisland.mp3");
 
   // The booth plays by itself, then the frames, and the curtain closes before the photos.
   useEffect(() => {
@@ -245,6 +247,7 @@ export default function SunooGift({ onClose }: { onClose: () => void }) {
 
   return (
     <div className="pb" data-step={step}>
+      <GiftSong song={song} className="pb-sound" />
       {step === "camera" && <VintageCamera onGo={() => setStep("booth")} />}
       {step === "booth" && <Booth />}
       {step === "frames" && (
