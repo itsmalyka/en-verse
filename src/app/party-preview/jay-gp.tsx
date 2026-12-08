@@ -188,11 +188,6 @@ function Choose({ onPick }: { onPick: (id: string) => void }) {
 // ---------- The ticket that prints ----------
 
 function TicketReveal({ dest, onDone }: { dest: Destination; onDone: () => void }) {
-  useEffect(() => {
-    const timer = setTimeout(onDone, 4200);
-    return () => clearTimeout(timer);
-  }, [onDone]);
-
   return (
     <section className="gp-screen">
       <p className="gp-kicker">Locked in</p>
@@ -212,7 +207,7 @@ function TicketReveal({ dest, onDone }: { dest: Destination; onDone: () => void 
         </div>
         <div className="gp-stamp" aria-hidden>Confirmed</div>
       </div>
-      <button type="button" className="gp-btn is-ghost" onClick={onDone}>
+      <button type="button" className="gp-btn" onClick={onDone}>
         Pick my seats
       </button>
     </section>

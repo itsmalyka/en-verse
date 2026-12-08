@@ -1,0 +1,392 @@
+/* Sunghoon's gift: a story told in pictures, ending in a contract. */
+.sg {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 520px);
+  max-height: calc(100dvh - 24px);
+  padding: 44px 16px 18px;
+  overflow: hidden auto;
+  border: 1px solid #34d39966;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 50% 0, #10b98126, transparent 60%),
+    linear-gradient(160deg, #0d2420, #060f0d 70%);
+  box-shadow: 0 24px 60px #000c, inset 0 0 70px #10b98112;
+  color: #e6fff6;
+  text-align: center;
+  animation: sg-in 0.6s both;
+}
+
+@keyframes sg-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+.sg-exit {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  z-index: 3;
+  padding: 4px 10px;
+  border: 1px solid #ffffff44;
+  border-radius: 999px;
+  background: #0006;
+  font-size: 12px;
+}
+
+.sg-sound {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 3;
+  padding: 3px 9px;
+  border: 1px solid #ffffff44;
+  border-radius: 999px;
+  background: #0006;
+  font-size: 13px;
+}
+
+/* ---- the story beats ---- */
+.sg-beat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.sg-photo {
+  position: relative;
+  width: min(66vw, 280px);
+  rotate: -2.5deg;
+  animation: sg-photo 0.7s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+
+@keyframes sg-photo {
+  from {
+    opacity: 0;
+    translate: 0 30px;
+    scale: 0.85;
+    rotate: 6deg;
+  }
+}
+
+.sg-frame {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 10px solid #f8f5ee;
+  border-bottom-width: 34px;
+  background: #111;
+  box-shadow: 0 14px 30px #000b;
+  overflow: hidden;
+  box-sizing: content-box;
+}
+
+.sg-frame img {
+  object-fit: cover;
+}
+
+.sg-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  z-index: 2;
+  width: 70px;
+  height: 22px;
+  translate: -50% 0;
+  rotate: 3deg;
+  background: #f6e7a1aa;
+  box-shadow: 0 1px 3px #0006;
+}
+
+.sg-words {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  min-height: 110px;
+}
+
+.sg-line {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-style: italic;
+  line-height: 1.3;
+  color: #d1fae5;
+}
+
+.sg-line span {
+  display: block;
+  animation: sg-type 0.7s both;
+}
+
+@keyframes sg-type {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+.sg-big .sg-line,
+.is-big .sg-line {
+  font-size: 30px;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #ffd1dc;
+  text-shadow: 0 0 18px #fb7185aa;
+}
+
+.is-big .sg-photo {
+  animation:
+    sg-photo 0.7s cubic-bezier(0.2, 1.2, 0.4, 1) both,
+    sg-bounce 1.2s 0.8s ease-in-out infinite;
+}
+
+@keyframes sg-bounce {
+  50% {
+    translate: 0 -8px;
+    rotate: 2deg;
+  }
+}
+
+.sg-hearts {
+  position: absolute;
+  inset: -20px 0 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sg-hearts span {
+  position: absolute;
+  bottom: -30px;
+  animation: sg-float 3.2s ease-in infinite;
+}
+
+@keyframes sg-float {
+  to {
+    translate: 0 -460px;
+    opacity: 0;
+  }
+}
+
+/* ---- buttons ---- */
+.sg-next {
+  padding: 10px 26px;
+  border: 1px solid #6ee7b799;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #10b981, #047857);
+  color: #fff;
+  font-size: 15px;
+  box-shadow: 0 6px 18px #10b98155;
+  cursor: pointer;
+  animation: sg-type 0.6s both;
+}
+
+.sg-next:disabled,
+.sg-ghost:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sg-next.is-ready {
+  animation: none;
+}
+
+.sg-ghost {
+  padding: 10px 18px;
+  border: 1px solid #ffffff44;
+  border-radius: 999px;
+  background: none;
+  color: #d1fae5;
+  font-size: 14px;
+}
+
+.sg-actions,
+.sg-done {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.sg-done {
+  flex-direction: column;
+  animation: sg-type 0.6s both;
+}
+
+.sg-done p {
+  margin: 0;
+  max-width: 320px;
+  font-size: 14px;
+  color: #d1fae5;
+}
+
+/* ---- the contract ---- */
+.sg-contract {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sg-watching {
+  margin-bottom: 8px;
+}
+
+.sg-watching .sg-photo {
+  width: min(30vw, 120px);
+}
+
+.sg-watching .sg-frame {
+  border-width: 5px;
+  border-bottom-width: 14px;
+}
+
+.sg-watching p {
+  margin: 8px 0 0;
+  font-size: 12px;
+  font-style: italic;
+  color: #a7f3d0;
+}
+
+.sg-paper {
+  position: relative;
+  width: 100%;
+  padding: 18px 20px 14px;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(transparent 0 25px, #c9b88a33 25px 26px),
+    linear-gradient(170deg, #fbf5e4, #eadfc2);
+  color: #2b2418;
+  text-align: left;
+  box-shadow: 0 14px 34px #000a;
+  animation: sg-type 0.7s 0.3s both;
+}
+
+.sg-paper h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.sg-small {
+  margin: 2px 0 8px;
+  font-size: 12px;
+  font-style: italic;
+  text-align: center;
+  color: #6b5b3a;
+}
+
+.sg-paper ol {
+  margin: 0 0 8px;
+  padding-left: 22px;
+  list-style: decimal;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.sg-sign-hint {
+  margin: 4px 0 2px;
+  font-size: 12px;
+  color: #6b5b3a;
+}
+
+.sg-pad {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  border-bottom: 2px solid #2b2418;
+  background: #ffffff55;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.sg-witness {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #6b5b3a;
+}
+
+.sg-witness i {
+  font-family: "Segoe Script", "Brush Script MT", cursive;
+  font-size: 20px;
+  color: #1b2a5c;
+}
+
+.sg-stamp {
+  position: absolute;
+  right: 14px;
+  bottom: 70px;
+  padding: 4px 14px;
+  border: 4px solid #b91c1c;
+  border-radius: 8px;
+  color: #b91c1c;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  rotate: -14deg;
+  opacity: 0.88;
+  animation: sg-stamp 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+@keyframes sg-stamp {
+  from {
+    scale: 2.6;
+    opacity: 0;
+  }
+}
+
+/* Sideways phones: picture and words side by side. */
+@media (max-height: 520px) {
+  .sg {
+    width: min(100%, 720px);
+    padding-top: 40px;
+  }
+  .sg-beat {
+    flex-direction: row;
+    justify-content: center;
+    gap: 24px;
+  }
+  .sg-photo {
+    width: min(34vh, 200px);
+  }
+  .sg-words {
+    align-items: flex-start;
+    max-width: 320px;
+    text-align: left;
+  }
+  .sg-watching {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg,
+  .sg-photo,
+  .sg-line span,
+  .sg-next,
+  .sg-paper,
+  .sg-stamp,
+  .sg-done,
+  .is-big .sg-photo {
+    animation: none;
+  }
+  .sg-hearts {
+    display: none;
+  }
+}

@@ -124,3 +124,20 @@
 }
 
 @keyframes wish-roll { from { translate: -110vw 0; rotate: -722deg; } }
+
+.wish-gifts {
+  position: absolute;
+  bottom: max(56px, calc(env(safe-area-inset-bottom) + 48px));
+  left: 50%;
+  z-index: 8;
+  padding: 9px 22px;
+  translate: -50% 0;
+  border: 1px solid #d9b45a;
+  border-radius: 999px;
+  background: linear-gradient(#b91c2e, #6b0a16);
+  box-shadow: 0 0 20px #b91c2e88;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}

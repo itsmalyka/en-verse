@@ -1,0 +1,325 @@
+/* Jungwon's gift: a jar of little notes. */
+.jj {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 520px);
+  max-height: calc(100dvh - 24px);
+  padding: 44px 16px 18px;
+  overflow: hidden auto;
+  border: 1px solid #fb718566;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 50% 0, #e11d4838, transparent 60%),
+    linear-gradient(160deg, #3a0c1e, #14050b 70%);
+  box-shadow: 0 24px 60px #000c, inset 0 0 70px #fb718514;
+  animation: jj-in 0.6s both;
+  text-align: center;
+}
+
+@keyframes jj-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+.jj-exit {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  z-index: 3;
+  padding: 4px 10px;
+  border: 1px solid #ffffff44;
+  border-radius: 999px;
+  background: #0006;
+  font-size: 12px;
+}
+
+.jj-intro {
+  animation: jj-in 0.8s 0.2s both;
+}
+
+.jj-kicker {
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #fda4af;
+}
+
+.jj-intro h2 {
+  margin: 4px 0;
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-style: italic;
+  color: #ffe4e8;
+}
+
+.jj-sub {
+  max-width: 300px;
+  margin: 0 auto;
+  font-size: 14px;
+  color: #fbcfd8;
+}
+
+/* ---- the jar ---- */
+.jj-jar {
+  display: block;
+  width: min(62vw, 250px);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: width 1s ease;
+  animation: jj-float 4s ease-in-out infinite;
+}
+
+.jj[data-phase="reading"] .jj-jar {
+  width: min(34vw, 130px);
+  cursor: default;
+  animation: none;
+}
+
+.jj[data-phase="opening"] .jj-jar {
+  cursor: default;
+  animation: none;
+}
+
+@keyframes jj-float {
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+.jj-svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 10px 18px #0009);
+}
+
+.jj-lid {
+  transform-box: view-box;
+  transform-origin: 170px 80px;
+}
+
+.jj-svg.is-open .jj-lid {
+  animation: jj-lid 1.3s cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+
+@keyframes jj-lid {
+  35% {
+    translate: 0 -60px;
+    rotate: -8deg;
+  }
+  100% {
+    translate: 140px 262px;
+    rotate: 78deg;
+  }
+}
+
+.jj-svg.is-open .jj-bow {
+  animation: jj-bow 0.9s ease-in both;
+}
+
+@keyframes jj-bow {
+  to {
+    translate: 0 60px;
+    opacity: 0;
+  }
+}
+
+/* ---- buttons ---- */
+.jj-open {
+  padding: 10px 24px;
+  border: 1px solid #fda4af99;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e11d48, #9f1239);
+  color: #fff;
+  font-size: 15px;
+  box-shadow: 0 6px 18px #e11d4855;
+  cursor: pointer;
+  animation: jj-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes jj-pulse {
+  50% {
+    box-shadow: 0 6px 26px #fb7185aa;
+  }
+}
+
+.jj-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* ---- the note ---- */
+.jj-note-wrap {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 200px;
+}
+
+.jj-note {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(86vw, 340px);
+}
+
+/* A tiny folded heart rises out of the jar, then opens out into the note. */
+.jj-roll {
+  position: absolute;
+  bottom: -90px;
+  width: 40px;
+  height: 37px;
+  background: #f7b3bd;
+  clip-path: path("M20 36 C8 26.4 .8 19.2 .8 11.2 C.8 4.8 5.6 .8 11.2 .8 C15.2 .8 18.4 3.2 20 6.4 C21.6 3.2 24.8 .8 28.8 .8 C34.4 .8 39.2 4.8 39.2 11.2 C39.2 19.2 32 26.4 20 36Z");
+  animation: jj-rise 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+
+@keyframes jj-rise {
+  0% {
+    translate: 0 40px;
+    rotate: -30deg;
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    translate: 0 -30px;
+    rotate: 8deg;
+    opacity: 1;
+  }
+  100% {
+    translate: 0 -50px;
+    rotate: 0deg;
+    scale: 1.5;
+    opacity: 0;
+  }
+}
+
+.jj-paper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 100 / 92;
+  filter: drop-shadow(0 12px 22px #000a);
+  transform-origin: 50% 100%;
+  animation: jj-unfold 0.9s 0.75s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+
+.jj-paper svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.jj-words {
+  position: absolute;
+  inset: 22% 17% 24%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #5c1229;
+}
+
+@keyframes jj-unfold {
+  from {
+    transform: perspective(600px) rotateX(-80deg) scale(0.3);
+    opacity: 0;
+  }
+  to {
+    transform: perspective(600px) rotateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.jj-count {
+  margin: 0 0 6px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: #b4536a;
+}
+
+.jj-text {
+  margin: 0;
+  font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", Georgia, serif;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.jj-sign {
+  margin: 8px 0 0;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 13px;
+  text-align: right;
+  color: #9f1239;
+}
+
+/* Sideways phones: jar and note sit side by side. */
+@media (max-height: 520px) {
+  .jj {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    width: min(100%, 720px);
+    padding-top: 40px;
+  }
+  .jj-intro,
+  .jj-note-wrap {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .jj-jar {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 120px;
+  }
+  .jj[data-phase="reading"] .jj-jar {
+    width: 90px;
+  }
+  .jj-open,
+  .jj-actions {
+    grid-column: 2;
+    justify-self: center;
+  }
+  .jj-note-wrap {
+    min-height: 0;
+  }
+  .jj-note {
+    width: min(46vw, 58vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jj,
+  .jj-jar,
+  .jj-open,
+  .jj-intro {
+    animation: none;
+  }
+  .jj-svg.is-open .jj-lid {
+    animation: none;
+    translate: 140px 262px;
+    rotate: 78deg;
+  }
+  .jj-svg.is-open .jj-bow {
+    animation: none;
+    opacity: 0;
+  }
+  .jj-roll {
+    display: none;
+  }
+  .jj-paper {
+    animation: none;
+  }
+}

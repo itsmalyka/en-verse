@@ -1,14 +1,15 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import Cake from "./cake";
-import Guides from "./guides";
+import GiftTable from "./gifts";
+import BatMessenger, { Blackout } from "./messenger";
 import "./wish.css";
 
 const COLORS = ["#fcd34d", "#f9a8d4", "#a78bfa", "#67e8f9", "#ffffff"];
 
 // Pops up a little while after you walk in, and can be brought back.
 export default function Wish() {
-  const [state, setState] = useState<"waiting" | "open" | "cake" | "fight" | "jay" | "closed">("waiting");
+  const [state, setState] = useState<"waiting" | "open" | "cake" | "fight" | "jay" | "bat" | "gifts" | "closed">("waiting");
 
   useEffect(() => {
     // 2.5s of walking through the door, then about 4s to look around.
@@ -18,6 +19,7 @@ export default function Wish() {
 
   // Kept the same between renders, so the cake's timer isn't restarted.
   const afterCake = useCallback(() => setState("fight"), []);
+  const toGifts = useCallback(() => setState("gifts"), []);
 
   if (state === "waiting") return null;
   if (state === "cake") return <Cake onDone={afterCake} />;
@@ -41,19 +43,31 @@ export default function Wish() {
           <strong id="wish-title">Phew!</strong>
           <span>Jay spent hours making it. 🎂</span>
         </figcaption>
-        <button type="button" autoFocus onClick={() => setState("closed")}>
-          Back to the party
+        <button type="button" autoFocus onClick={() => setState("bat")}>
+          Continue
         </button>
       </Popup>
     );
   }
+  if (state === "bat") return <BatMessenger onGo={toGifts} />;
+  if (state === "gifts") {
+    return (
+      <>
+        <GiftTable onClose={() => setState("closed")} />
+        <Blackout />
+      </>
+    );
+  }
   if (state === "closed") {
+    // Back in the party room, with the way to the gift room and the wish both on hand.
     return (
       <>
         <button type="button" className="wish-again" onClick={() => setState("open")}>
           See the wish again
         </button>
-        <Guides />
+        <button type="button" className="wish-gifts" onClick={() => setState("gifts")}>
+          🎁 Go to the gift room
+        </button>
       </>
     );
   }

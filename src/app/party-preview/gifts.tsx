@@ -2,6 +2,9 @@ import Image from "next/image";
 import { useEffect, useState, type CSSProperties } from "react";
 import "./gifts.css";
 import JayGift from "./jay-gp";
+import SunooGift from "./sunoo-pb";
+import JungwonGift from "./jungwon-jar";
+import SunghoonGift from "./sunghoon-gift";
 
 type Gift = {
   name: string;
@@ -27,7 +30,7 @@ const GIFTS: Gift[] = [
 const PLAYLIST =
   "https://open.spotify.com/playlist/6oKxf10WjzGU3L0FHVUTTL?si=4b1f881015734c0b&pt=8c5173ebd44a9c426831255ebd6a327c";
 
-// A table of wrapped gifts, one from each member. Jake's and Jay's are ready so far.
+// A table of wrapped gifts, one from each member. Jake's, Jay's and Sunoo's are ready so far.
 export default function GiftTable({ onClose }: { onClose: () => void }) {
   const [opening, setOpening] = useState<Gift | null>(null);
   const [waiting, setWaiting] = useState<string | null>(null);
@@ -43,7 +46,7 @@ export default function GiftTable({ onClose }: { onClose: () => void }) {
   }, [opening, onClose]);
 
   function pick(gift: Gift) {
-    if (gift.name === "Jake" || gift.name === "Jay") {
+    if (gift.name === "Jake" || gift.name === "Jay" || gift.name === "Sunoo" || gift.name === "Jungwon" || gift.name === "Sunghoon") {
       setWaiting(null);
       setOpening(gift);
     } else {
@@ -339,7 +342,7 @@ function Goblets() {
 // ---------- The gifts ----------
 
 // Black satin with gold trim, a jewel-coloured ribbon and a wax seal.
-function GiftBox({ color, lid, big }: { color: string; lid: number; big?: boolean }) {
+export function GiftBox({ color, lid, big }: { color: string; lid: number; big?: boolean }) {
   const id = color.slice(1);
   const top = lid + 14;
   const height = 92 - top;
@@ -426,7 +429,17 @@ function Unwrap({ gift, onClose }: { gift: Gift; onClose: () => void }) {
           ))}
         </div>
       ) : (
-        gift.name === "Jay" ? <JayGift onClose={onClose} /> : <JakesGift onClose={onClose} />
+        gift.name === "Jay" ? (
+          <JayGift onClose={onClose} />
+        ) : gift.name === "Sunoo" ? (
+          <SunooGift onClose={onClose} />
+        ) : gift.name === "Sunghoon" ? (
+          <SunghoonGift onClose={onClose} />
+        ) : gift.name === "Jungwon" ? (
+          <JungwonGift onClose={onClose} />
+        ) : (
+          <JakesGift onClose={onClose} />
+        )
       )}
     </div>
   );
