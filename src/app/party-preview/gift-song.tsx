@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
-// Plays "One and Only" while the gift is open. The party music is paused
-// meanwhile, and picks up again when the gift closes.
+// Plays a gift's own song while it is open. Every other sound on the page,
+// the party music included, is paused meanwhile, even if something tries to
+// start it again, and whatever was playing picks up when the gift closes.
 export function useSong(src: string) {
   const audio = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -9,8 +10,19 @@ export function useSong(src: string) {
   useEffect(() => {
     const player = audio.current;
     if (!player) return;
-    const others = [...document.querySelectorAll("audio")].filter((a) => a !== player && !a.paused);
+    const others = new Set([...document.querySelectorAll("audio")].filter((a) => a !== player && !a.paused));
     others.forEach((a) => a.pause());
+    // Media events don't bubble, so listen while they travel down.
+    function onAnyPlay(e: Event) {
+      const other = e.target;
+      if (other instanceof HTMLAudioElement && other !== player) {
+        other.pause();
+        others.add(other);
+      }
+    }
+    document.addEventListener("play", onAnyPlay, true);
+    // Lets the party's own sound button step aside while the gift has its own.
+    document.body.dataset.giftSong = "on";
     // The gift was opened with a tap, so this is allowed; if not, the button below starts it.
     player.play().catch(() => {});
 
@@ -27,8 +39,12 @@ export function useSong(src: string) {
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
       document.removeEventListener("visibilitychange", onVisibility);
+      document.removeEventListener("play", onAnyPlay, true);
+      delete document.body.dataset.giftSong;
       player.pause();
-      others.forEach((a) => a.play().catch(() => {}));
+      others.forEach((a) => {
+        if (a.isConnected) a.play().catch(() => {});
+      });
     };
   }, []);
 

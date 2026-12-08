@@ -238,10 +238,10 @@ export default function SunooGift({ onClose }: { onClose: () => void }) {
   const [photos, setPhotos] = useState<(string | null)[]>([null, null, null]);
   const song = useSong("/assets/audios/lostisland.mp3");
 
-  // The booth plays by itself, then the frames, and the curtain closes before the photos.
+  // The booth plays by itself and shows the frames. The curtain scene waits to be sent on.
   useEffect(() => {
-    if (step !== "booth" && step !== "inside") return;
-    const timer = setTimeout(() => setStep(step === "booth" ? "frames" : "shoot"), step === "booth" ? 4600 : 3000);
+    if (step !== "booth") return;
+    const timer = setTimeout(() => setStep("frames"), 4600);
     return () => clearTimeout(timer);
   }, [step]);
 
@@ -259,7 +259,7 @@ export default function SunooGift({ onClose }: { onClose: () => void }) {
           }}
         />
       )}
-      {step === "inside" && <Inside />}
+      {step === "inside" && <Inside onSit={() => setStep("shoot")} />}
       {step === "shoot" && (
         <Shoot frame={frame} photos={photos} setPhotos={setPhotos} onFrames={() => setStep("frames")} onClose={onClose} />
       )}
@@ -479,7 +479,7 @@ function Frames({ onPick }: { onPick: (id: FrameId) => void }) {
 
 // ---------- 4: inside the booth ----------
 
-function Inside() {
+function Inside({ onSit }: { onSit: () => void }) {
   return (
     <div className="pb-screen pb-inside">
       <div className="inside" aria-hidden>
@@ -497,7 +497,10 @@ function Inside() {
         <div className="inside-curtain inside-curtain-right" />
       </div>
       <p className="pb-kicker pb-say-late">The curtain closes…</p>
-      <p className="pb-lede pb-say-later">Take a seat and get ready to pose.</p>
+      <p className="pb-lede pb-say-later">Ready to take a seat?</p>
+      <button type="button" className="pb-go pb-say-last" autoFocus onClick={onSit}>
+        Take a seat
+      </button>
     </div>
   );
 }

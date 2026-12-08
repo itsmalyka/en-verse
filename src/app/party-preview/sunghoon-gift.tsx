@@ -3,17 +3,16 @@ import { useRef, useState, type PointerEvent } from "react";
 import { GiftSong, useSong } from "./gift-song";
 import "./sunghoon-gift.css";
 
-// One beat of the story per picture, in the order of the files 1 to 6.
+// One beat of the story per picture, in the order of the files 1, 2, 3, 5 and 6.
 const BEATS = [
   { photo: "1", alt: "Sunghoon with a puzzled, pursed look", lines: ["Sunghoon could not figure out what to give you."], button: "Go on" },
   { photo: "2", alt: "Sunghoon with his hands pressed to his face, thinking hard", lines: ["He thought really hard."], button: "And then?" },
   { photo: "3", alt: "Sunghoon pouting, looking down", lines: ["Nothing…."], button: "Oh no" },
-  { photo: "4", alt: "Sunghoon making a heart with his arms", lines: ["Then he decided to offer you", "what's most precious to him."], button: "Who?" },
-  { photo: "5", alt: "Sunghoon with his hands on his head, ready", lines: ["Ready?"], button: "Ready!" },
+  { photo: "5", alt: "Sunghoon with his hands on his head, looking pleased", lines: ["Then he decided to offer you", "what's most precious to him."], button: "Who?" },
   { photo: "6", alt: "Sunghoon making a heart over his head", lines: ["IT'S SUNOO!!!!", "He's all yours!!!"], button: "Wait, really?", big: true },
 ];
 
-const CONTRACT = 6;
+const CONTRACT = 5;
 
 export default function SunghoonGift({ onClose }: { onClose: () => void }) {
   const [step, setStep] = useState(0);
@@ -121,7 +120,7 @@ function Contract({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <div className="sg-contract">
+    <div className={sealed ? "sg-contract is-sealed" : "sg-contract"}>
       <div className="sg-watching">
         <Photo name="7" alt="Sunghoon watching you very closely through a sheet of glass" />
         <p>He&apos;s watching.</p>

@@ -12,8 +12,8 @@ export default function Wish() {
   const [state, setState] = useState<"waiting" | "open" | "cake" | "fight" | "jay" | "bat" | "gifts" | "closed">("waiting");
 
   useEffect(() => {
-    // 2.5s of walking through the door, then about 4s to look around.
-    const timer = setTimeout(() => setState("open"), 6500);
+    // 2.5s of walking through the door, then about 7.5s to look around.
+    const timer = setTimeout(() => setState("open"), 10000);
     return () => clearTimeout(timer);
   }, []);
 

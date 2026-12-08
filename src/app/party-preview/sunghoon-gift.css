@@ -351,6 +351,72 @@
   }
 }
 
+/* Once sealed, the watching picture steps aside so the button stays in view. */
+.sg-contract.is-sealed .sg-watching {
+  display: none;
+}
+
+/* Shorter phones: tighten the contract so it fits without scrolling. */
+@media (max-height: 800px) and (min-height: 521px) {
+  .sg {
+    padding: 40px 14px 12px;
+  }
+  .sg-watching {
+    margin-bottom: 4px;
+  }
+  .sg-watching .sg-photo {
+    width: min(22vw, 84px);
+  }
+  .sg-watching .sg-tape {
+    display: none;
+  }
+  .sg-watching p {
+    margin-top: 4px;
+    font-size: 11px;
+  }
+  .sg-paper {
+    padding: 12px 16px 10px;
+  }
+  .sg-paper h2 {
+    font-size: 15px;
+  }
+  .sg-small {
+    margin-bottom: 4px;
+    font-size: 11px;
+  }
+  .sg-paper ol {
+    margin-bottom: 4px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .sg-sign-hint {
+    font-size: 11px;
+  }
+  .sg-pad {
+    aspect-ratio: 4 / 1;
+  }
+  .sg-witness {
+    margin-top: 4px;
+  }
+  .sg-stamp {
+    bottom: 56px;
+    font-size: 24px;
+  }
+  .sg-actions,
+  .sg-done {
+    margin-top: 8px;
+  }
+  .sg-done p {
+    font-size: 13px;
+  }
+}
+
+@media (max-height: 660px) and (min-height: 521px) {
+  .sg-watching {
+    display: none;
+  }
+}
+
 /* Sideways phones: picture and words side by side. */
 @media (max-height: 520px) {
   .sg {

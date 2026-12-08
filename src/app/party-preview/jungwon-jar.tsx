@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { GiftSong, useSong } from "./gift-song";
 import "./jungwon-jar.css";
 
 // Sample notes for now. These get swapped for the real ones later.
@@ -42,6 +43,7 @@ const HEARTS = Array.from({ length: 66 }, (_, i) => {
 export default function JungwonGift({ onClose }: { onClose: () => void }) {
   const [phase, setPhase] = useState<Phase>("closed");
   const [index, setIndex] = useState(0);
+  const song = useSong(`/assets/audios/${encodeURIComponent("ILY Season.mp3")}`);
 
   // Jungwon's song plays while the gift is open.
   useEffect(() => {
@@ -76,6 +78,7 @@ export default function JungwonGift({ onClose }: { onClose: () => void }) {
       <button type="button" className="jj-exit" onClick={onClose}>
         Back to the table
       </button>
+      <GiftSong song={song} className="jj-sound" />
 
       {phase === "closed" && (
         <div className="jj-intro">

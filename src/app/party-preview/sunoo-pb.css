@@ -358,6 +358,7 @@
 
 .pb-say-late { animation: pb-in 0.6s 1.2s both; }
 .pb-say-later { animation: pb-in 0.6s 1.9s both; }
+.pb-say-last { animation: pb-in 0.6s 2.6s both; }
 
 /* ---------- 5: taking the pictures ---------- */
 .pb-shoot {

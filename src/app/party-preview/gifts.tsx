@@ -57,9 +57,11 @@ export default function GiftTable({ onClose }: { onClose: () => void }) {
 
   return (
     <div className="gifts" role="dialog" aria-modal="true" aria-labelledby="gifts-title">
-      <button type="button" className="gifts-back" onClick={onClose}>
-        ← Back to the party
-      </button>
+      {!opening && (
+        <button type="button" className="gifts-back" onClick={onClose}>
+          ← Back to the party
+        </button>
+      )}
 
       <Room />
       <Balloons />

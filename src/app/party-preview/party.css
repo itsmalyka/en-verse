@@ -335,7 +335,7 @@
 
 .party-accept {
   position: absolute;
-  bottom: max(12px, env(safe-area-inset-bottom));
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 7dvh);
   padding: 11px 28px;
   border: 1px solid #ff8a80;
   border-radius: 999px;
@@ -346,10 +346,22 @@
   animation: party-fade 0.8s 2s both;
 }
 
+/* Tall phones centre the letter higher up, so the button follows it. */
+@media (max-width: 600px) and (min-height: 760px) {
+  .party-accept {
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 15dvh);
+  }
+}
+
 /* The invitation sinks into the smoke. */
 .is-smoke .party-invite {
   z-index: 5;
   pointer-events: none;
+}
+
+/* While a gift plays its own song, its popup has the sound button instead. */
+body[data-gift-song] .party-sound {
+  display: none;
 }
 
 .party-sound {
