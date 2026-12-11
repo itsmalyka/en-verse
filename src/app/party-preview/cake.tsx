@@ -104,20 +104,6 @@ export default function Cake({ onDone }: { onDone: () => void }) {
             </g>
           ))}
 
-          {/* The message, in white icing on the clear front half of the top. */}
-          <g
-            fill="#fffaf0"
-            stroke="#7a1f10"
-            strokeWidth="3"
-            paintOrder="stroke"
-            textAnchor="middle"
-            fontFamily="'Segoe Script', 'Snell Roundhand', 'Dancing Script', cursive"
-            fontWeight="700"
-          >
-            <text x="291" y="271" fontSize="18">Happy Birthday</text>
-            <text x="291" y="290" fontSize="21">Mercy</text>
-          </g>
-
           {CANDLES.map(([bx, by, x, y, striped], i) => (
             <g key={bx}>
               <ellipse cx={bx} cy={by} rx="8" ry="3" fill="#7d2410" />

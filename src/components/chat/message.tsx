@@ -31,12 +31,13 @@ type Props = {
   onReply: () => void;
   onReact: (emoji: string) => void;
   onPin: () => void;
+  onDelete: () => void;
   onJump: (id: number) => void;
   senderUsername?: string;
   onLoad: () => void;
 };
 
-export default function MessageRow({ message, userId, sender, usernames, myUsername, quote, reactions, pinned, canPin, active, onToggle, onReply, onReact, onPin, onJump, senderUsername, onLoad }: Props) {
+export default function MessageRow({ message, userId, sender, usernames, myUsername, quote, reactions, pinned, canPin, active, onToggle, onReply, onReact, onPin, onDelete, onJump, senderUsername, onLoad }: Props) {
   const mine = message.sender_id === userId;
   const [flash, setFlash] = useState(false);
   const counts = new Map<string, { count: number; mine: boolean }>();
@@ -76,6 +77,7 @@ export default function MessageRow({ message, userId, sender, usernames, myUsern
           ))}
           <button type="button" onClick={onReply} className="h-10 rounded-full px-3 text-sm hover:bg-white/10">↩ Reply</button>
           {canPin && <button type="button" onClick={onPin} className="h-10 rounded-full px-3 text-sm hover:bg-white/10">📌 {pinned ? "Unpin" : "Pin"}</button>}
+          {mine && <button type="button" onClick={onDelete} className="h-10 rounded-full px-3 text-sm text-pink-200 hover:bg-white/10">🗑 Delete</button>}
         </div>
       )}
       {counts.size > 0 && (

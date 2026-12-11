@@ -16,6 +16,12 @@ const TIMELINE: [Phase, number][] = [
   ["invite", 12500],
 ];
 
+// Over the chat there is no lounge to wait in: the flicker starts at once.
+const TIMELINE_OVER_CHAT: [Phase, number][] = [
+  ["castle", 5000],
+  ["invite", 11000],
+];
+
 const BATS = [
   { top: "14%", size: 58, time: 13, delay: 0 },
   { top: "28%", size: 36, time: 17, delay: -6 },
@@ -35,21 +41,28 @@ const AFTER_ACCEPT: [Phase, number][] = [
 // Spread by index rather than at random, so server and browser render the same.
 const spread = (i: number, step: number, range: number) => (i * step) % range;
 
-export default function Party() {
+export default function Party({ overChat }: { overChat?: boolean }) {
   const [run, setRun] = useState(0);
 
   return (
-    <main className="party">
-      <Scene key={run} />
-      <button type="button" className="party-replay" onClick={() => setRun(run + 1)}>
-        Replay
-      </button>
+    <main className={`party ${overChat ? "is-chat" : ""}`}>
+      <Scene key={run} overChat={overChat} />
+      {overChat ? (
+        // The chat is in the page around this one, which closes it.
+        <button type="button" className="party-replay" onClick={() => window.parent.postMessage({ type: "party-close" }, window.location.origin)}>
+          ✕ Back to chat
+        </button>
+      ) : (
+        <button type="button" className="party-replay" onClick={() => setRun(run + 1)}>
+          Replay
+        </button>
+      )}
     </main>
   );
 }
 
-function Scene() {
-  const [phase, setPhase] = useState<Phase>("lounge");
+function Scene({ overChat }: { overChat?: boolean }) {
+  const [phase, setPhase] = useState<Phase>(overChat ? "flicker" : "lounge");
   const [open, setOpen] = useState(false);
   // The envelope can only be opened once it has finished flying in.
   const [landed, setLanded] = useState(false);
@@ -63,13 +76,13 @@ function Scene() {
   }, [accepted]);
 
   useEffect(() => {
-    const timers = TIMELINE.map(([next, at]) => setTimeout(() => setPhase(next), at));
+    const timers = (overChat ? TIMELINE_OVER_CHAT : TIMELINE).map(([next, at]) => setTimeout(() => setPhase(next), at));
     return () => timers.forEach(clearTimeout);
-  }, []);
+  }, [overChat]);
 
   return (
     <div className={`party-scene is-${phase}`}>
-      <Image src="/assets/backgrounds/login.png" alt="" fill preload className="party-lounge" />
+      {!overChat && <Image src="/assets/backgrounds/login.png" alt="" fill preload className="party-lounge" />}
       <Castle />
       <div aria-hidden className="party-dark" />
       {/* The song comes in with the first flicker and plays to the end. */}

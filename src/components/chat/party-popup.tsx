@@ -16,7 +16,7 @@ export default function PartyPopup({ onClose }: { onClose: () => void }) {
     const page = frame.current;
     popup?.showModal();
     // `replace` keeps the browser's back button out of the frame.
-    page?.contentWindow?.location.replace("/party-preview");
+    page?.contentWindow?.location.replace("/party-preview/chat");
     // Next can keep a left page alive but hidden, where the music would play on.
     return () => {
       page?.contentWindow?.location.replace("about:blank");
@@ -24,17 +24,24 @@ export default function PartyPopup({ onClose }: { onClose: () => void }) {
     };
   }, []);
 
+  // The party has its own button for leaving, which asks this page to close it.
+  useEffect(() => {
+    function onMessage(event: MessageEvent) {
+      if (event.origin === window.location.origin && event.data?.type === "party-close") onClose();
+    }
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [onClose]);
+
   return (
     <dialog
       ref={dialog}
       aria-label="Birthday party"
       onCancel={(event) => { event.preventDefault(); onClose(); }}
-      className="m-0 h-dvh max-h-none w-screen max-w-none flex-col bg-black p-0 text-white open:flex"
+      className="m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-transparent p-0 backdrop:bg-transparent"
     >
-      <button type="button" onClick={onClose} className="shrink-0 px-3 pb-1.5 pt-[max(0.375rem,env(safe-area-inset-top))] text-left text-xs text-white/70">
-        ✕ Back to chat
-      </button>
-      <iframe ref={frame} title="Birthday party" allow="autoplay; fullscreen" className="min-h-0 w-full flex-1 border-0" />
+      {/* Clear until the party's own darkness falls, so the chat blinks out. */}
+      <iframe ref={frame} title="Birthday party" allow="autoplay; fullscreen" className="size-full border-0 bg-transparent" />
     </dialog>
   );
 }

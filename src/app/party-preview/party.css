@@ -5,6 +5,15 @@
   background: #07020c;
 }
 
+/* Over the chat, the chat shows through until the darkness falls. */
+.party.is-chat {
+  background: transparent;
+}
+
+body:has(.party.is-chat) {
+  background: transparent;
+}
+
 .party-scene,
 .party-castle,
 .party-dark,

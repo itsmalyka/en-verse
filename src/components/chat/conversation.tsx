@@ -101,6 +101,16 @@ export default function Conversation({ chatId, userId }: { chatId: string; userI
         // Someone who joined a room after this screen opened.
         loadChat();
       },
+    ).on(
+      "postgres_changes",
+      // Deletes can't be filtered by chat; ids are unique, so removing by id is safe.
+      { event: "DELETE", schema: "public", table: "messages" },
+      (payload) => {
+        const id = (payload.old as { id?: number }).id;
+        if (id === undefined) return;
+        setMessages((current) => current.filter((m) => m.id !== id));
+        setPins((current) => current.filter((m) => m.id !== id));
+      },
     );
     supabase.realtime.setAuth().then(() => {
       // Loading once subscribed means nothing slips in between.
@@ -161,6 +171,18 @@ export default function Conversation({ chatId, userId }: { chatId: string; userI
       : await table.insert({ chat_id: chatId, message_id: message.id });
     setError(error ? "Couldn't update the pin." : "");
     loadExtras();
+  }
+
+  async function remove(message: Message) {
+    setActive(undefined);
+    if (!window.confirm("Delete this message for everyone?")) return;
+    const supabase = createClient();
+    const { error } = await supabase.from("messages").delete().eq("id", message.id);
+    if (error) return setError("Couldn't delete that message.");
+    setError("");
+    setMessages((current) => current.filter((m) => m.id !== message.id));
+    setPins((current) => current.filter((m) => m.id !== message.id));
+    if (message.media_path) await supabase.storage.from("chat-media").remove([message.media_path]);
   }
 
   function jump(id: number) {
@@ -292,6 +314,7 @@ export default function Conversation({ chatId, userId }: { chatId: string; userI
                 onReply={() => { setReplyTo(message); setActive(undefined); }}
                 onReact={(emoji) => react(message, emoji)}
                 onPin={() => togglePin(message)}
+                onDelete={() => remove(message)}
                 onJump={jump}
                 senderUsername={people.get(message.sender_id)?.username}
                 onLoad={toBottom}
