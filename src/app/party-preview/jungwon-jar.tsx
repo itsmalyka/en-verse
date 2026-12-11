@@ -2,18 +2,17 @@ import { useEffect, useState } from "react";
 import { GiftSong, useSong } from "./gift-song";
 import "./jungwon-jar.css";
 
-// Sample notes for now. These get swapped for the real ones later.
+// Jungwon's words, in the order they come out of the jar.
 const NOTES = [
-  "You are doing better than you think you are.",
-  "Rest is not a reward you have to earn. Take it anyway.",
-  "The people around you are glad you exist.",
-  "Your kindness is noticed, even when nobody says so.",
-  "It's okay to be proud of yourself today.",
-  "You don't have to be perfect to be loved.",
-  "Your laugh makes any room feel warmer.",
-  "Drink some water, then be proud of yourself again.",
-  "Good things are on their way to you.",
-  "Happy birthday, Mercy. We're so glad you're here.",
+  "I hope we can all live happily every day, and I hope you can live happily too.",
+  "We'll make even the paths you walk on into flower gardens.",
+  "When you're tired, you can take a short break and continue.",
+  "You can't always be happy, but I hope you're not always sad.",
+  "And what's amazing is that even in hard times, time still goes by.",
+  "Don't think that you're falling behind.",
+  "Eat well and stay healthy, and be careful.",
+  "In times like that, you shouldn't think too deeply, you have to think lightly.",
+  "You know who I love the most in the world right, ENGENE?",
 ];
 
 type Phase = "closed" | "opening" | "reading";
@@ -44,24 +43,6 @@ export default function JungwonGift({ onClose }: { onClose: () => void }) {
   const [phase, setPhase] = useState<Phase>("closed");
   const [index, setIndex] = useState(0);
   const song = useSong(`/assets/audios/${encodeURIComponent("ILY Season.mp3")}`);
-
-  // Jungwon's song plays while the gift is open.
-  useEffect(() => {
-    const audio = new Audio("/assets/audios/ILY%20Season.mp3");
-    audio.loop = true;
-    audio.volume = 0.6;
-    audio.play().catch(() => {});
-    const onVisibility = () => {
-      if (document.hidden) audio.pause();
-      else audio.play().catch(() => {});
-    };
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      document.removeEventListener("visibilitychange", onVisibility);
-      audio.pause();
-      audio.src = "";
-    };
-  }, []);
 
   // The lid flips off by itself, then the first note comes out.
   useEffect(() => {
@@ -138,7 +119,7 @@ export default function JungwonGift({ onClose }: { onClose: () => void }) {
       {phase === "reading" && (
         <div className="jj-actions">
           <button type="button" className="jj-open" autoFocus onClick={() => setIndex(last ? 0 : index + 1)}>
-            {last ? "Reach into the jar again 💗" : "Take another note"}
+            {last ? "Read them again 💗" : "Take another note"}
           </button>
         </div>
       )}

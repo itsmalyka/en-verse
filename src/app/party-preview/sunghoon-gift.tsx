@@ -123,7 +123,6 @@ function Contract({ onClose }: { onClose: () => void }) {
     <div className={sealed ? "sg-contract is-sealed" : "sg-contract"}>
       <div className="sg-watching">
         <Photo name="7" alt="Sunghoon watching you very closely through a sheet of glass" />
-        <p>He&apos;s watching.</p>
       </div>
 
       <article className={sealed ? "sg-paper is-sealed" : "sg-paper"}>

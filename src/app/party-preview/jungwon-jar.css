@@ -298,6 +298,14 @@
   .jj-note {
     width: min(46vw, 58vh);
   }
+  .jj-text {
+    font-size: 12px;
+    line-height: 15px;
+  }
+  .jj-count,
+  .jj-sign {
+    margin: 2px 0 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

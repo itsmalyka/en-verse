@@ -236,7 +236,7 @@ export default function SunooGift({ onClose }: { onClose: () => void }) {
   const [step, setStep] = useState<Step>("camera");
   const [frame, setFrame] = useState<FrameId>("noir");
   const [photos, setPhotos] = useState<(string | null)[]>([null, null, null]);
-  const song = useSong("/assets/audios/lostisland.mp3");
+  const song = useSong("/assets/audios/polaroidlove.mp3");
 
   // The booth plays by itself and shows the frames. The curtain scene waits to be sent on.
   useEffect(() => {

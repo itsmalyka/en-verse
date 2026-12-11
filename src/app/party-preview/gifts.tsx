@@ -3,8 +3,10 @@ import { useEffect, useState, type CSSProperties } from "react";
 import "./gifts.css";
 import JayGift from "./jay-gp";
 import SunooGift from "./sunoo-pb";
+import { GiftSong, useSong } from "./gift-song";
 import JungwonGift from "./jungwon-jar";
 import SunghoonGift from "./sunghoon-gift";
+import HeeseungGift from "./heeseung-arcade";
 
 type Gift = {
   name: string;
@@ -30,10 +32,20 @@ const GIFTS: Gift[] = [
 const PLAYLIST =
   "https://open.spotify.com/playlist/6oKxf10WjzGU3L0FHVUTTL?si=4b1f881015734c0b&pt=8c5173ebd44a9c426831255ebd6a327c";
 
-// A table of wrapped gifts, one from each member. Jake's, Jay's and Sunoo's are ready so far.
+// A table of wrapped gifts, one from each member. every one but Ni-ki's is ready so far.
 export default function GiftTable({ onClose }: { onClose: () => void }) {
   const [opening, setOpening] = useState<Gift | null>(null);
   const [waiting, setWaiting] = useState<string | null>(null);
+
+  // The party song drops to 35% in the gift room. Each gift's own song is left as it is.
+  useEffect(() => {
+    const party = document.querySelector<HTMLAudioElement>("audio.party-song");
+    if (!party) return;
+    party.volume = 0.35;
+    return () => {
+      party.volume = 1;
+    };
+  }, []);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -46,7 +58,7 @@ export default function GiftTable({ onClose }: { onClose: () => void }) {
   }, [opening, onClose]);
 
   function pick(gift: Gift) {
-    if (gift.name === "Jake" || gift.name === "Jay" || gift.name === "Sunoo" || gift.name === "Jungwon" || gift.name === "Sunghoon") {
+    if (gift.name === "Jake" || gift.name === "Jay" || gift.name === "Sunoo" || gift.name === "Jungwon" || gift.name === "Sunghoon" || gift.name === "Heeseung") {
       setWaiting(null);
       setOpening(gift);
     } else {
@@ -437,6 +449,8 @@ function Unwrap({ gift, onClose }: { gift: Gift; onClose: () => void }) {
           <SunooGift onClose={onClose} />
         ) : gift.name === "Sunghoon" ? (
           <SunghoonGift onClose={onClose} />
+        ) : gift.name === "Heeseung" ? (
+          <HeeseungGift onClose={onClose} />
         ) : gift.name === "Jungwon" ? (
           <JungwonGift onClose={onClose} />
         ) : (
@@ -448,14 +462,20 @@ function Unwrap({ gift, onClose }: { gift: Gift; onClose: () => void }) {
 }
 
 function JakesGift({ onClose }: { onClose: () => void }) {
+  const song = useSong("/assets/audios/sleeptight.mp3");
   return (
     <div className="reveal">
+      <GiftSong song={song} className="reveal-sound" />
       <RecordPlayer />
       <article className="note-card">
         <strong>From Jake</strong>
-        <p>He made you a playlist. Click to play. 🎶</p>
+        <p>
+          Jake spent a long time putting this mixtape together, just for you. Every song on it is one of his favourites,
+          the kind he plays when he wants the day to feel a little softer. 🎶
+        </p>
+        <p>Put your feet up, let it play, and open it on Spotify whenever you&apos;re ready.</p>
         <a href={PLAYLIST} target="_blank" rel="noopener noreferrer" className="play">
-          ▶ Play the playlist
+          ▶ Open the playlist on Spotify
         </a>
       </article>
       <button type="button" className="reveal-close" autoFocus onClick={onClose}>

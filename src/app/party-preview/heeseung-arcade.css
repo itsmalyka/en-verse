@@ -1,0 +1,228 @@
+/* Heeseung's gift: a basketball machine from the arcade. */
+.ha {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  /* As wide as fits while the whole machine stays on screen. */
+  width: min(100%, 384px, (100dvh - 150px) * 320 / 440 + 24px);
+  padding: 10px 12px 14px;
+  border: 2px solid #ef4444;
+  border-radius: 22px 22px 12px 12px;
+  background: linear-gradient(180deg, #4a0b14, #14050b 40%, #2a0710);
+  box-shadow: 0 0 28px #ef444466, 0 24px 60px #000c, inset 0 0 30px #ef444433;
+  animation: ha-in 0.6s both;
+  text-align: center;
+}
+
+@keyframes ha-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+.ha-sound {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 6;
+  padding: 3px 9px;
+  border: 1px solid #ffffff44;
+  border-radius: 999px;
+  background: #000a;
+  font-size: 13px;
+}
+
+.ha-exit {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border: 1px solid #ffffff44;
+  border-radius: 999px;
+  background: #0006;
+  font-size: 12px;
+}
+
+.ha-marquee {
+  margin: 0;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff3c4;
+  text-shadow: 0 0 8px #ffb020, 0 0 18px #ef4444;
+}
+
+.ha-marquee span {
+  display: block;
+  font-family: system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: #fda4af;
+  text-shadow: none;
+}
+
+.ha-screen {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 3px solid #0b0508;
+  border-radius: 10px;
+}
+
+.ha-screen canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 320 / 440;
+  /* Swipes shoot the ball instead of scrolling the page. */
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+
+.ha-panel {
+  position: absolute;
+  inset: auto 6% 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid #ffd34d99;
+  border-radius: 14px;
+  background: #0b0508ee;
+}
+
+.ha-panel h2 {
+  margin: 0;
+  font-size: 19px;
+  color: #ffd34d;
+}
+
+.ha-panel p {
+  margin: 0;
+  font-size: 13px;
+  color: #ffe4e8;
+}
+
+.ha-panel .ha-score {
+  font-family: monospace;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  color: #7dffb2;
+}
+
+.ha-start {
+  padding: 9px 26px;
+  border: 1px solid #fff6;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ef4444, #991b1b);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---- the invitation ---- */
+.ha-invite {
+  width: min(100%, 360px);
+  gap: 14px;
+}
+
+.ha-ticket {
+  padding: 18px 18px 12px;
+  border-radius: 14px;
+  background: linear-gradient(170deg, #fff7d6, #ffd977);
+  box-shadow: 0 10px 24px #000a;
+  color: #3b0a12;
+  rotate: -1.5deg;
+}
+
+.ha-ticket h2 {
+  margin: 4px 0 8px;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #b91c1c;
+}
+
+.ha-ticket p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.ha-ticket .ha-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+/* The tear-off stub along the bottom. */
+.ha-ticket .ha-stub {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 2px dashed #b91c1c88;
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Sideways phones: the sign moves beside the way out to leave room for the court. */
+@media (max-height: 520px) {
+  .unwrap:has(.ha) {
+    padding: 4px;
+  }
+  .ha {
+    width: min(100%, (100dvh - 70px) * 320 / 440 + 24px);
+    gap: 4px;
+    padding: 4px 8px 6px;
+  }
+  .ha-marquee {
+    display: none;
+  }
+  .ha-invite {
+    width: min(100%, 480px);
+    gap: 8px;
+  }
+  .ha-ticket {
+    padding: 8px 14px;
+  }
+  .ha-ticket h2 {
+    font-size: 19px;
+    margin: 2px 0 4px;
+  }
+  .ha-ticket p {
+    font-size: 12px;
+  }
+  .ha-ticket .ha-stub {
+    margin-top: 6px;
+    padding-top: 6px;
+  }
+  .ha-panel {
+    inset: auto 3% 3%;
+    padding: 6px 8px;
+  }
+  .ha-panel p:not(.ha-score) {
+    font-size: 11px;
+  }
+  .ha-panel .ha-score {
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ha {
+    animation: none;
+  }
+}

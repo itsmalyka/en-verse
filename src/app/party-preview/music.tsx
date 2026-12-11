@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-const SONG = `/assets/audios/${encodeURIComponent("ENHYPEN - DRUNK-DAZED [OFFICIAL INSTRUMENTAL].mp3")}`;
+const SONG = "/assets/audios/drunkdazedreal.mp3";
 
 // Starts when `on` turns true. The button mutes it, and is also the way in
 // when the browser refuses to play sound before the page has been tapped.
@@ -36,7 +36,7 @@ export default function Music({ on }: { on: boolean }) {
 
   return (
     <>
-      <audio ref={audio} src={SONG} preload="auto" loop onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+      <audio ref={audio} className="party-song" src={SONG} preload="auto" loop onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       {on && (
         <button
           type="button"

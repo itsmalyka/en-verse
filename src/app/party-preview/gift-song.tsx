@@ -1,16 +1,36 @@
 import { useEffect, useRef, useState } from "react";
 
+// One audio object per song, made once and reused, so opening a gift again
+// never starts a second copy of the track on top of the first.
+const songs = new Map<string, HTMLAudioElement>();
+
+function songFor(src: string) {
+  let audio = songs.get(src);
+  if (!audio) {
+    audio = new Audio(src);
+    audio.loop = true;
+    audio.preload = "auto";
+    songs.set(src, audio);
+  }
+  return audio;
+}
+
 // Plays a gift's own song while it is open. Every other sound on the page,
 // the party music included, is paused meanwhile, even if something tries to
 // start it again, and whatever was playing picks up when the gift closes.
 export function useSong(src: string) {
-  const audio = useRef<HTMLAudioElement>(null);
-  const [playing, setPlaying] = useState(false);
+  const [audible, setAudible] = useState(false);
+  const open = useRef(false);
 
   useEffect(() => {
-    const player = audio.current;
-    if (!player) return;
-    const others = new Set([...document.querySelectorAll("audio")].filter((a) => a !== player && !a.paused));
+    open.current = true;
+    const player = songFor(src);
+    // Only this gift's song may play: stop any other gift song that is left over.
+    songs.forEach((other) => {
+      if (other !== player) other.pause();
+    });
+
+    const others = new Set([...document.querySelectorAll("audio")].filter((a) => !a.paused));
     others.forEach((a) => a.pause());
     // Media events don't bubble, so listen while they travel down.
     function onAnyPlay(e: Event) {
@@ -23,12 +43,19 @@ export function useSong(src: string) {
     document.addEventListener("play", onAnyPlay, true);
     // Lets the party's own sound button step aside while the gift has its own.
     document.body.dataset.giftSong = "on";
-    // The gift was opened with a tap, so this is allowed; if not, the button below starts it.
+
+    function sync() {
+      setAudible(!player.paused && !player.muted);
+    }
+    const events = ["play", "pause", "volumechange"] as const;
+    events.forEach((type) => player.addEventListener(type, sync));
+
+    // The gift was opened with a tap, so this is allowed; if not, the button starts it.
+    player.muted = false;
     player.play().catch(() => {});
 
     let resume = false;
     function onVisibility() {
-      if (!player) return;
       if (document.hidden) {
         resume = !player.paused;
         player.pause();
@@ -37,29 +64,49 @@ export function useSong(src: string) {
       }
     }
     document.addEventListener("visibilitychange", onVisibility);
+
     return () => {
+      open.current = false;
       document.removeEventListener("visibilitychange", onVisibility);
       document.removeEventListener("play", onAnyPlay, true);
       delete document.body.dataset.giftSong;
+      events.forEach((type) => player.removeEventListener(type, sync));
       player.pause();
+      player.currentTime = 0;
       others.forEach((a) => {
         if (a.isConnected) a.play().catch(() => {});
       });
     };
-  }, []);
+  }, [src]);
 
-  return { audio, playing, setPlaying, src };
+  // Mutes and unmutes the one track. If it never got to start, the tap starts it.
+  function toggle() {
+    const player = songFor(src);
+    if (player.paused) {
+      player.muted = false;
+      player.play().catch(() => {});
+    } else {
+      player.muted = !player.muted;
+    }
+  }
+
+  // For a game with sound of its own: hold the song, then carry on from the same spot.
+  function pause() {
+    songFor(src).pause();
+  }
+  function resume() {
+    // The game can finish up after the gift has closed; the song must stay off then.
+    if (open.current) songFor(src).play().catch(() => {});
+  }
+
+  return { audible, toggle, pause, resume };
 }
 
-// The audio element and a small mute button for a gift's own song.
+// A small mute button for a gift's own song.
 export function GiftSong({ song, className }: { song: ReturnType<typeof useSong>; className: string }) {
-  const { audio, playing, setPlaying, src } = song;
   return (
-    <>
-      <audio ref={audio} src={src} preload="auto" loop onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
-      <button type="button" className={className} onClick={() => (playing ? audio.current?.pause() : audio.current?.play())}>
-        {playing ? "🔊" : "🔇"}
-      </button>
-    </>
+    <button type="button" className={className} onClick={song.toggle} aria-label={song.audible ? "Mute the music" : "Play the music"}>
+      {song.audible ? "🔊" : "🔇"}
+    </button>
   );
 }

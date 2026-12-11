@@ -50,9 +50,45 @@
 
 .cake-foot {
   position: relative;
-  display: grid;
-  place-items: center;
-  height: clamp(52px, 12dvh, 90px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: clamp(84px, 16dvh, 120px);
+  text-align: center;
+}
+
+.cake-ask {
+  max-width: 300px;
+  margin: 0;
+  font: italic 15px Georgia, serif;
+  color: #ffe8b5;
+  text-shadow: 0 2px 8px #000;
+  animation: cake-rise 0.8s 0.4s both;
+}
+
+.cake-btn {
+  padding: 11px 26px;
+  border: 1px solid #f0cf86;
+  border-radius: 999px;
+  background: linear-gradient(#c4283a, #7a0e1c);
+  box-shadow: 0 6px 20px #c4283a77;
+  color: #fff;
+  font: italic 700 16px Georgia, serif;
+  animation: cake-rise 0.8s 0.9s both;
+}
+
+/* After the candles go out, give the smoke a moment before the button. */
+.cake-btn.is-late {
+  animation-delay: 1.6s;
+}
+
+@keyframes cake-rise {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
 }
 
 .count {
@@ -102,7 +138,7 @@
 @keyframes gust { to { left: 110%; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .flicker, .count { animation: none; }
+  .flicker, .count, .cake-ask, .cake-btn { animation: none; }
   .gust, .wisp { display: none; }
 }
 

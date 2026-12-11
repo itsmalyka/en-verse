@@ -1,0 +1,320 @@
+/* Heeseung's favourite arcade: the room, its doors and the machines. */
+.arc {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 560px);
+  height: min(600px, 100dvh - 32px);
+  overflow: hidden;
+  border: 2px solid #c084fc;
+  border-radius: 18px;
+  background: #0b0314;
+  box-shadow: 0 0 30px #a855f766, 0 24px 60px #000c;
+  text-align: center;
+}
+
+.arc-room {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 10px 8px;
+  background: radial-gradient(ellipse at 50% 20%, #6d28d955, transparent 65%), linear-gradient(#12042a, #2a0a3a 60%, #0b0314);
+  transition: transform 0.65s cubic-bezier(0.5, 0, 0.8, 0.4), opacity 0.65s ease-in;
+}
+
+/* Walking in: the room comes closer as the doors part. */
+.arc.is-arriving .arc-room {
+  animation: arc-walk 2s 1s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@keyframes arc-walk {
+  from {
+    transform: scale(0.82);
+    filter: brightness(0.4);
+  }
+}
+
+.arc.is-picked .arc-room {
+  transform: scale(2.2);
+  opacity: 0;
+}
+.arc.is-hoops .arc-room {
+  transform-origin: 28% 68%;
+}
+.arc.is-beat .arc-room {
+  transform-origin: 72% 68%;
+}
+
+.arc-lights {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  left: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.arc-lights i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffd34d;
+  box-shadow: 0 0 10px 3px #ffb02099;
+  animation: arc-blink 1.2s ease-in-out infinite alternate;
+}
+.arc-lights i:nth-child(odd) {
+  background: #f472b6;
+  box-shadow: 0 0 10px 3px #f472b699;
+}
+
+@keyframes arc-blink {
+  to {
+    opacity: 0.25;
+  }
+}
+
+.arc-sign {
+  z-index: 1;
+  margin: 0;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: clamp(30px, 8dvh, 52px);
+  line-height: 1;
+  letter-spacing: 0.14em;
+  color: #fff;
+  text-shadow: 0 0 8px #f472b6, 0 0 22px #db2777, 0 0 44px #db2777;
+  animation: arc-neon 4s linear infinite;
+}
+
+@keyframes arc-neon {
+  0%, 6%, 10%, 100% {
+    opacity: 1;
+  }
+  8% {
+    opacity: 0.4;
+  }
+}
+
+.arc-far {
+  position: absolute;
+  right: 0;
+  bottom: 32%;
+  left: 0;
+  display: flex;
+  justify-content: space-around;
+  opacity: 0.45;
+}
+
+.arc-far i {
+  width: 13%;
+  height: clamp(60px, 18dvh, 110px);
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(#0000 16%, currentColor 16% 48%, #0000 48%) center / 76% 100% no-repeat #170a2c;
+  box-shadow: 0 0 16px -4px currentColor;
+  animation: arc-blink 2.5s ease-in-out infinite alternate;
+}
+
+/* A chequered floor running away from us. */
+.arc-floor {
+  position: absolute;
+  right: -40%;
+  bottom: 0;
+  left: -40%;
+  height: 32%;
+  background: repeating-conic-gradient(#3b1260 0 25%, #170728 0 50%) 0 0 / 64px 64px;
+  transform: perspective(220px) rotateX(42deg);
+  transform-origin: 50% 100%;
+}
+
+.arc-machines {
+  position: relative;
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 4%;
+  width: 100%;
+  min-height: 0;
+}
+
+.arc-machine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  width: 46%;
+  height: 100%;
+  padding: 6px 0 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: translate 0.2s, filter 0.2s;
+}
+
+.arc-machine svg {
+  flex: 1;
+  width: 100%;
+  max-height: 380px;
+  min-height: 0;
+}
+
+.arc-machine span {
+  padding: 4px 12px;
+  border: 1px solid #fff6;
+  border-radius: 999px;
+  background: #000a;
+  color: #fff3c4;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.arc-machine:enabled:hover,
+.arc-machine:focus-visible {
+  translate: 0 -6px;
+  filter: drop-shadow(0 0 14px #ffd34d);
+}
+
+.arc-notes {
+  animation: arc-fall 1.1s linear infinite;
+}
+
+@keyframes arc-fall {
+  from {
+    translate: 0 -8px;
+  }
+  to {
+    translate: 0 28px;
+    opacity: 0.2;
+  }
+}
+
+.arc-cone {
+  animation: arc-blink 0.5s ease-in-out infinite alternate;
+}
+
+.arc-hint {
+  position: relative;
+  margin: 6px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #e9d5ff;
+  animation: arc-blink 1.4s ease-in-out infinite alternate;
+}
+
+/* ---- the front doors ---- */
+.arc-doors {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  cursor: pointer;
+}
+
+.arc-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  border: 8px solid #26103f;
+  background: linear-gradient(115deg, #1c0b33 40%, #4c1d7a 50%, #1c0b33 62%);
+  box-shadow: inset 0 0 0 2px #22d3ee88;
+  animation: arc-slide 1.5s 1.2s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+.arc-door.is-left {
+  left: 0;
+  --to: -102%;
+}
+.arc-door.is-right {
+  right: 0;
+  --to: 102%;
+}
+
+.arc-door i {
+  position: absolute;
+  top: 46%;
+  width: 6px;
+  height: 18%;
+  border-radius: 3px;
+  background: #e5e7eb;
+}
+.arc-door.is-left i {
+  right: 12px;
+}
+.arc-door.is-right i {
+  left: 12px;
+}
+
+@keyframes arc-slide {
+  to {
+    translate: var(--to) 0;
+  }
+}
+
+.arc-doors p {
+  position: absolute;
+  top: 24%;
+  right: 6%;
+  left: 6%;
+  margin: 0;
+  padding: 10px;
+  border: 3px solid #f472b6;
+  border-radius: 12px;
+  background: #12042aee;
+  box-shadow: 0 0 22px #db2777, inset 0 0 14px #db2777;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: clamp(20px, 6vw, 32px);
+  letter-spacing: 0.1em;
+  color: #fff;
+  text-shadow: 0 0 10px #f472b6;
+  animation: arc-neon 1.2s linear, arc-away 0.5s 1.4s ease-in forwards;
+}
+
+@keyframes arc-away {
+  to {
+    opacity: 0;
+    scale: 1.2;
+  }
+}
+
+.arc-exit {
+  position: absolute;
+  top: 18px;
+  left: 10px;
+  z-index: 4;
+  padding: 4px 10px;
+  border: 1px solid #ffffff44;
+  border-radius: 999px;
+  background: #000a;
+  font-size: 12px;
+}
+
+@media (max-height: 520px) {
+  .unwrap:has(.arc) {
+    padding: 6px;
+  }
+  .arc {
+    height: calc(100dvh - 12px);
+  }
+  .arc-room {
+    padding-top: 22px;
+  }
+  .arc-sign {
+    font-size: 24px;
+  }
+  .arc-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc * {
+    animation: none !important;
+  }
+  .arc-doors {
+    display: none;
+  }
+  .arc-room {
+    transition: none;
+  }
+}

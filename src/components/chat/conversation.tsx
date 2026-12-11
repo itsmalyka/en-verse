@@ -10,6 +10,7 @@ import { createClient } from "@/lib/supabase/client";
 import Composer from "./composer";
 import Members from "./members";
 import MessageRow, { describe } from "./message";
+import PartyPopup, { PARTY_ROOM } from "./party-popup";
 import { useOnline, useTyping } from "./presence";
 
 // Adds messages without duplicates, oldest first.
@@ -28,6 +29,9 @@ export default function Conversation({ chatId, userId }: { chatId: string; userI
   const [active, setActive] = useState<number>();
   const [replyTo, setReplyTo] = useState<Message>();
   const online = useOnline();
+  // The party plays once per visit, for the first message that arrives live.
+  const [party, setParty] = useState<"waiting" | "playing" | "over">("waiting");
+  const celebrate = useCallback(() => setParty((now) => (now === "waiting" ? "playing" : now)), []);
   const [showMembers, setShowMembers] = useState(false);
   const bottom = useRef<HTMLDivElement>(null);
   const toBottom = () => bottom.current?.scrollIntoView({ block: "end" });
@@ -93,6 +97,7 @@ export default function Conversation({ chatId, userId }: { chatId: string; userI
         const message = payload.new as Message;
         setMessages((current) => merge(current, [message]));
         stopped(message.sender_id);
+        celebrate();
         // Someone who joined a room after this screen opened.
         loadChat();
       },
@@ -106,7 +111,7 @@ export default function Conversation({ chatId, userId }: { chatId: string; userI
       closed = true;
       supabase.removeChannel(channel);
     };
-  }, [chatId, member, loadChat, stopped]);
+  }, [chatId, member, loadChat, stopped, celebrate]);
 
   useEffect(() => {
     bottom.current?.scrollIntoView({ block: "end" });
@@ -220,6 +225,10 @@ export default function Conversation({ chatId, userId }: { chatId: string; userI
         )}
       </header>
 
+      {party === "playing" && chat.kind === "room" && chat.name?.toLowerCase() === PARTY_ROOM.toLowerCase() && (
+        <PartyPopup onClose={() => setParty("over")} />
+      )}
+
       {showMembers && (
         <Members
           title={chat.name ?? "Chat"}
@@ -304,6 +313,7 @@ export default function Conversation({ chatId, userId }: { chatId: string; userI
             onSent={(message) => {
               setMessages((current) => merge(current, [message]));
               setReplyTo(undefined);
+              celebrate();
             }}
           />
         </>

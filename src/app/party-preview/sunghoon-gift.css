@@ -411,9 +411,14 @@
   }
 }
 
+/* Even shorter windows keep the picture, just smaller. */
 @media (max-height: 660px) and (min-height: 521px) {
-  .sg-watching {
-    display: none;
+  .sg-watching .sg-photo {
+    width: 60px;
+  }
+  .sg-watching .sg-frame {
+    border-width: 3px;
+    border-bottom-width: 8px;
   }
 }
 

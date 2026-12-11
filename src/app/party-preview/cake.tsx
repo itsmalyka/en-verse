@@ -38,20 +38,16 @@ function Cream({ at: [x, y, i], r }: { at: readonly [number, number, number]; r:
 }
 
 export default function Cake({ onDone }: { onDone: () => void }) {
-  // 3, 2, 1, then 0 means the candles are blown out.
+  // The countdown waits until the wish is ready: 3, 2, 1, then 0 means the candles are blown out.
+  const [started, setStarted] = useState(false);
   const [count, setCount] = useState(3);
   const blown = count === 0;
 
   useEffect(() => {
-    // A moment to enjoy the smoke, then on to what happens next.
-    if (blown) {
-      const next = setTimeout(onDone, 4000);
-      return () => clearTimeout(next);
-    }
-    // The first number waits longer, to give the cake a moment on its own.
-    const timer = setTimeout(() => setCount(count - 1), count === 3 ? 3000 : 1200);
+    if (!started || blown) return;
+    const timer = setTimeout(() => setCount(count - 1), 1200);
     return () => clearTimeout(timer);
-  }, [count, blown, onDone]);
+  }, [started, count, blown]);
 
   return (
     <div className={`cake-scene ${blown ? "is-blown" : ""}`} role="dialog" aria-modal="true" aria-label="Your birthday cake">
@@ -156,11 +152,24 @@ export default function Cake({ onDone }: { onDone: () => void }) {
         {blown && <div className="gust" aria-hidden />}
       </div>
 
-      <div className="cake-foot" aria-live="assertive">
-        {!blown && (
+      <div className="cake-foot" aria-live="polite">
+        {!started && (
+          <>
+            <p className="cake-ask">Close your eyes and think of the thing you want most.</p>
+            <button type="button" className="cake-btn" autoFocus onClick={() => setStarted(true)}>
+              Ready to make your wish?
+            </button>
+          </>
+        )}
+        {started && !blown && (
           <span key={count} className="count">
             {count}
           </span>
+        )}
+        {blown && (
+          <button type="button" className="cake-btn is-late" autoFocus onClick={onDone}>
+            Back to the party
+          </button>
         )}
       </div>
     </div>

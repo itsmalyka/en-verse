@@ -114,6 +114,18 @@
   animation: party-fog 9s ease-in-out infinite alternate;
 }
 
+/* Wide screens: never wider than the drawing, so the spires at the top stay in view. */
+@media (min-aspect-ratio: 1/1) {
+  .party-castle > svg:not(.bat) {
+    inset: auto;
+    bottom: 0;
+    left: 50%;
+    translate: -50% 0;
+    width: min(100%, 166.67dvh);
+    height: 100%;
+  }
+}
+
 /* Upright screens: a shorter, wider castle so every tower stays in view. */
 @media (max-aspect-ratio: 1/1) {
   .party-castle > svg:not(.bat) {
