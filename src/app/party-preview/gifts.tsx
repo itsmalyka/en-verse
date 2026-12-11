@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { useEffect, useState, type CSSProperties } from "react";
 import "./gifts.css";
 import JayGift from "./jay-gp";
@@ -15,18 +14,16 @@ type Gift = {
   color: string;
   /** How tall the box is: the lid's height in the drawing (smaller is taller). */
   lid: number;
-  /** A file in public/assets/gifticons. Until there is one, the tag shows the initial. */
-  photo?: string;
 };
 
 const GIFTS: Gift[] = [
-  { name: "Jungwon", color: "#8b5cf6", lid: 30, photo: "won1.jpeg" },
+  { name: "Jungwon", color: "#8b5cf6", lid: 30 },
   { name: "Heeseung", color: "#dc2626", lid: 22 },
-  { name: "Jay", color: "#d97706", lid: 30, photo: "jay1.jpeg" },
-  { name: "Jake", color: "#0ea5e9", lid: 16, photo: "jake1.jpeg" },
-  { name: "Sunghoon", color: "#10b981", lid: 30, photo: "hoon1.jpeg" },
-  { name: "Sunoo", color: "#e11d73", lid: 24, photo: "sunoo1.jpeg" },
-  { name: "Ni-ki", color: "#ea580c", lid: 30, photo: "niki1.jpeg" },
+  { name: "Jay", color: "#d97706", lid: 30 },
+  { name: "Jake", color: "#0ea5e9", lid: 16 },
+  { name: "Sunghoon", color: "#10b981", lid: 30 },
+  { name: "Sunoo", color: "#e11d73", lid: 24 },
+  { name: "Ni-ki", color: "#ea580c", lid: 30 },
 ];
 
 // Jake's playlist, opened in a new tab.
@@ -85,7 +82,6 @@ export default function GiftTable({ onClose }: { onClose: () => void }) {
 
       <div className="gifts-table">
         <div className="cloth" aria-hidden>
-          <div className="cloth-top" />
           <div className="cloth-front" />
         </div>
         <Petals />
@@ -102,9 +98,6 @@ export default function GiftTable({ onClose }: { onClose: () => void }) {
                 onAnimationEnd={() => setWaiting(null)}
                 aria-label={`${gift.name}'s gift`}
               >
-                <span className="tag" style={{ borderColor: gift.color, color: gift.color }}>
-                  {gift.photo ? <Image src={`/assets/gifticons/${gift.photo}`} alt="" fill sizes="56px" /> : gift.name[0]}
-                </span>
                 <GiftBox color={gift.color} lid={gift.lid} />
                 <span className="gift-name">{gift.name}</span>
               </button>
