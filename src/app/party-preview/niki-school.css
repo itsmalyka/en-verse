@@ -1,0 +1,507 @@
+/* Ni-ki's School for the Cool, played like an old video game. */
+.nk {
+  /* One "pixel" of the borders. */
+  --px: 4px;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 44% 1fr;
+  grid-template-rows: auto 1fr;
+  width: calc(min(100%, 680px) - 2 * var(--px));
+  height: min(600px, 100dvh - 32px);
+  overflow: hidden;
+  /* Scanlines and a scatter of square stars over a deep blue screen. */
+  background:
+    repeating-linear-gradient(#0000 0 3px, #0000002e 3px 4px),
+    conic-gradient(at 4px 4px, #0000 75%, #ffffff44 0) 12px 20px / 97px 83px,
+    conic-gradient(at 3px 3px, #0000 75%, #e3242b88 0) 50px 61px / 71px 109px,
+    linear-gradient(#0b0b0d, #141416 65%, #222226);
+  /* A chunky frame with stepped corners. */
+  box-shadow:
+    0 calc(-1 * var(--px)) #fff,
+    0 var(--px) #fff,
+    calc(-1 * var(--px)) 0 #fff,
+    var(--px) 0 #fff,
+    0 24px 60px #000c;
+  color: #fff;
+  font-family: var(--nk-text), monospace;
+  text-align: center;
+  animation: nk-in 0.6s steps(6) both;
+}
+
+@keyframes nk-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+.nk-exit {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin: 10px 0 0 10px;
+  padding: 2px 10px;
+  border: 2px solid #fff;
+  background: #000;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+/* ---- her ---- */
+.nk-model {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 0;
+  margin: 4px 4px 10px;
+  /* Lets her be sized to the space, so the salon effects line up with her. */
+  container-type: size;
+}
+
+.nk-figure {
+  position: relative;
+  /* Small on the screen, like a character in a game. */
+  width: min(80cqw, 100cqh * 30 / 72 * 0.55, 120px);
+  aspect-ratio: 30 / 72;
+  /* A soft light behind her, so dark clothes still stand out. */
+  background: radial-gradient(ellipse 75% 50% at 50% 50%, #8a8a9255, transparent 100%);
+}
+
+/* The tile she stands on. */
+.nk-figure::before {
+  content: "";
+  position: absolute;
+  right: 4%;
+  bottom: -2%;
+  left: 4%;
+  height: 4%;
+  background: #e3242b;
+  box-shadow: 0 6px #7d0e13;
+}
+
+.nk-figure > svg {
+  position: relative;
+}
+
+.nk-figure > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Waiting about, she bobs the way game characters do. */
+.nk-figure > svg {
+  animation: nk-idle 0.6s steps(1) infinite;
+}
+
+@keyframes nk-idle {
+  50% {
+    translate: 0 -4px;
+  }
+}
+
+.nk-model.is-reveal .nk-figure > svg {
+  animation: nk-pop 0.7s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+/* ---- the opening: him first, then the school ---- */
+.nk.is-opening {
+  grid-template-columns: 1fr;
+  width: calc(min(100%, 440px) - 2 * var(--px));
+}
+
+.nk.is-opening .nk-panel {
+  gap: 16px;
+}
+
+/* His picture, in a bubble cut out of square steps. */
+.nk-bubble,
+.nk-bubble > div {
+  clip-path: polygon(30% 0, 70% 0, 70% 5%, 80% 5%, 80% 10%, 90% 10%, 90% 20%, 95% 20%, 95% 30%, 100% 30%, 100% 70%, 95% 70%, 95% 80%, 90% 80%, 90% 90%, 80% 90%, 80% 95%, 70% 95%, 70% 100%, 30% 100%, 30% 95%, 20% 95%, 20% 90%, 10% 90%, 10% 80%, 5% 80%, 5% 70%, 0 70%, 0 30%, 5% 30%, 5% 20%, 10% 20%, 10% 10%, 20% 10%, 20% 5%, 30% 5%);
+}
+
+.nk-bubble {
+  flex: none;
+  width: min(52%, 200px, 32dvh);
+  aspect-ratio: 1;
+  padding: 6px;
+  background: #fff;
+  animation: nk-bob 1.2s steps(2) infinite alternate;
+}
+
+.nk-bubble > div {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+/* Framed on his face. */
+.nk-bubble img {
+  object-fit: cover;
+  object-position: 0 50%;
+  scale: 1.3;
+  transform-origin: 42% 38%;
+}
+
+@keyframes nk-bob {
+  to {
+    translate: 0 -6px;
+  }
+}
+
+/* The message box every game character talks through. */
+.nk-dialogue {
+  position: relative;
+  width: calc(100% - 16px);
+  max-width: 360px;
+  margin: 10px 0 4px;
+  padding: 18px 14px 14px;
+  border: var(--px) solid #000;
+  background: #fff;
+  box-shadow:
+    0 calc(-1 * var(--px)) #fff,
+    0 var(--px) #fff,
+    calc(-1 * var(--px)) 0 #fff,
+    var(--px) 0 #fff,
+    8px 10px 0 #0008;
+  color: #111113;
+  text-align: left;
+}
+
+.nk-panel .nk-dialogue p {
+  font-size: 25px;
+}
+
+.nk-name {
+  position: absolute;
+  top: -16px;
+  left: 10px;
+  padding: 5px 8px 4px;
+  border: 3px solid #000;
+  background: #e3242b;
+  color: #fff;
+  font: 400 10px var(--nk-blocks), monospace;
+}
+
+.nk-dialogue i {
+  position: absolute;
+  right: 8px;
+  bottom: 2px;
+  font-style: normal;
+  font-size: 11px;
+  animation: nk-bob 0.5s steps(2) infinite alternate;
+}
+
+.nk-untyped {
+  visibility: hidden;
+}
+
+@keyframes nk-pop {
+  from {
+    translate: 0 -12px;
+    filter: brightness(2.5);
+  }
+}
+
+/* ---- the lessons ---- */
+.nk-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 10px;
+  min-height: 0;
+  padding: 8px 12px 14px;
+  overflow: hidden auto;
+  animation: nk-roll 0.5s cubic-bezier(0.2, 1, 0.3, 1) both;
+}
+
+@keyframes nk-roll {
+  from {
+    opacity: 0;
+    translate: 40px 0;
+  }
+}
+
+.nk-panel h3 {
+  margin: 0;
+  font-family: var(--nk-blocks), monospace;
+  font-size: clamp(13px, 3.8vw, 20px);
+  font-weight: 400;
+  line-height: 1.5;
+  text-transform: uppercase;
+  text-shadow: 3px 3px #000;
+}
+
+.nk-panel p {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.15;
+}
+
+.nk-panel .nk-kicker {
+  font-family: var(--nk-blocks), monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #ff3b42;
+}
+
+.nk-title {
+  margin: 0 0 6px;
+  font-family: var(--nk-blocks), monospace;
+  font-size: clamp(20px, 6.2vw, 32px);
+  font-weight: 400;
+  line-height: 1.45;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 4px 4px #e3242b, 8px 8px #000;
+}
+
+.nk-title span {
+  display: block;
+  font-size: 0.65em;
+  color: #b9b9c0;
+  text-shadow: 3px 3px #000;
+}
+
+.nk-btn {
+  padding: 12px 16px;
+  border: 3px solid #000;
+  background: #e3242b;
+  box-shadow:
+    inset -3px -3px #8f1015,
+    inset 3px 3px #ff6a70,
+    5px 5px #000;
+  color: #fff;
+  font-family: var(--nk-blocks), monospace;
+  font-size: 10px;
+  line-height: 1.6;
+  text-transform: uppercase;
+  text-shadow: 2px 2px #000;
+  cursor: pointer;
+}
+
+a.nk-btn {
+  text-align: center;
+  text-decoration: none;
+}
+
+.nk-btn:active {
+  translate: 4px 4px;
+}
+
+.nk-btn.is-ghost {
+  background: #55555c;
+  box-shadow:
+    inset -3px -3px #333338,
+    inset 3px 3px #8a8a92,
+    5px 5px #000;
+}
+
+.nk-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.nk-cards button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 2px 2px;
+  border: 3px solid #000;
+  background: #26262a;
+  box-shadow: 4px 4px #000;
+  font-family: var(--nk-text), monospace;
+  font-size: 17px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.nk-cards button:hover,
+.nk-cards button:focus-visible,
+.nk-cards button[aria-pressed="true"] {
+  background: #45454c;
+  outline: 3px solid #e3242b;
+  outline-offset: 0;
+  translate: 0 -3px;
+}
+
+.nk-cards svg {
+  width: 100%;
+  max-width: 92px;
+}
+
+/* ---- the lessons' own picture bubble is smaller than the opening one ---- */
+.nk:not(.is-opening) .nk-bubble {
+  width: min(70%, 130px, 20dvh);
+}
+
+.nk:not(.is-opening) .nk-panel .nk-dialogue p {
+  font-size: 20px;
+}
+
+/* ---- the fitting room curtain, dropped in chunky steps ---- */
+.nk-curtain {
+  position: absolute;
+  inset: -2% 2%;
+  z-index: 2;
+  border-top: 8px solid #8a8a92;
+  background: repeating-linear-gradient(90deg, #e3242b 0 14px, #8f1015 14px 22px);
+  transform-origin: top;
+  animation: nk-curtain 2.5s steps(14) both;
+}
+
+@keyframes nk-curtain {
+  0% {
+    scale: 1 0;
+  }
+  30%, 70% {
+    scale: 1 1;
+  }
+  100% {
+    scale: 1 0;
+  }
+}
+
+/* ---- in the salon chair ---- */
+.nk-salon,
+.nk-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.nk-salon i {
+  position: absolute;
+  width: 24%;
+  aspect-ratio: 1;
+  background: #fff;
+  box-shadow: inset -5px -5px #c9c9d0;
+  clip-path: polygon(25% 0, 75% 0, 75% 12%, 88% 12%, 88% 25%, 100% 25%, 100% 75%, 88% 75%, 88% 88%, 75% 88%, 75% 100%, 25% 100%, 25% 88%, 12% 88%, 12% 75%, 0 75%, 0 25%, 12% 25%, 12% 12%, 25% 12%);
+  translate: -50% 0;
+  animation: nk-foam 3.2s steps(8) both;
+}
+
+@keyframes nk-foam {
+  0%, 100% {
+    opacity: 0;
+    scale: 0.2;
+  }
+  25%, 75% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.nk-tool {
+  position: absolute;
+  z-index: 1;
+  font-size: clamp(26px, 8vw, 38px);
+  animation: nk-work 0.7s ease-in-out infinite alternate;
+}
+.nk-tool.is-scissors {
+  top: 8%;
+  left: 2%;
+}
+.nk-tool.is-brush {
+  top: 20%;
+  right: 2%;
+  animation-delay: -0.3s;
+}
+.nk-tool.is-dryer {
+  top: 38%;
+  left: 4%;
+  animation-delay: -0.5s;
+}
+
+@keyframes nk-work {
+  to {
+    translate: 8px 10px;
+    rotate: 25deg;
+  }
+}
+
+.nk-sparkles b {
+  position: absolute;
+  width: 15px;
+  aspect-ratio: 1;
+  background: #ff3b42;
+  /* A plus-shaped pixel twinkle. */
+  clip-path: polygon(33% 0, 66% 0, 66% 33%, 100% 33%, 100% 66%, 66% 66%, 66% 100%, 33% 100%, 33% 66%, 0 66%, 0 33%, 33% 33%);
+  animation: nk-spark 0.7s steps(3) infinite alternate both;
+}
+
+@keyframes nk-spark {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@media (max-height: 520px) {
+  .unwrap:has(.nk) {
+    padding: 6px;
+  }
+  .nk {
+    grid-template-columns: 32% 1fr;
+    height: calc(100dvh - 12px);
+  }
+  .nk-title {
+    font-size: 18px;
+  }
+  .nk.is-opening .nk-panel {
+    gap: 8px;
+  }
+  .nk-bubble {
+    width: 96px;
+  }
+  .nk-dialogue {
+    margin: 6px 0 0;
+    padding: 12px 12px 8px;
+  }
+  .nk-panel .nk-dialogue p {
+    font-size: 19px;
+  }
+  .nk-btn {
+    padding: 8px 14px;
+  }
+  .nk-panel {
+    gap: 6px;
+  }
+  .nk-cards {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 420px;
+  }
+}
+
+@media (max-height: 520px) {
+  .nk:not(.is-opening) .nk-bubble {
+    width: 52px;
+    padding: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nk,
+  .nk * {
+    animation: none !important;
+  }
+}
+
+.nk-sound {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 6;
+  padding: 3px 9px;
+  border: 2px solid #fff;
+  background: #000;
+  font-size: 13px;
+  cursor: pointer;
+}

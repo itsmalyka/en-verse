@@ -42,13 +42,11 @@ export default function ArcadeRoom({ arriving, onPick, onClose }: { arriving: bo
         <div className="arc-floor" aria-hidden />
 
         <div className="arc-machines">
-          <button type="button" className="arc-machine is-hoops" onClick={() => setPicked("hoops")} disabled={doors || !!picked}>
+          <button type="button" className="arc-machine is-hoops" aria-label="Hee Hoops" onClick={() => setPicked("hoops")} disabled={doors || !!picked}>
             <HoopsCabinet />
-            <span>Bambi Hoops</span>
           </button>
-          <button type="button" className="arc-machine is-beat" onClick={() => setPicked("beat")} disabled={doors || !!picked}>
+          <button type="button" className="arc-machine is-beat" aria-label="Bambi Beats" onClick={() => setPicked("beat")} disabled={doors || !!picked}>
             <BeatCabinet />
-            <span>Bambi Beats</span>
           </button>
         </div>
         <p className="arc-hint">Tap a machine to play</p>
@@ -79,7 +77,7 @@ function HoopsCabinet() {
       <ellipse cx="70" cy="244" rx="64" ry="6" fill="#000a" />
       {/* the marquee */}
       <rect x="12" y="4" width="116" height="30" rx="10" fill="#7f1020" stroke="#ff5a6e" strokeWidth="2.5" />
-      <text x="70" y="25" textAnchor="middle" fontFamily="Impact, sans-serif" fontSize="16" letterSpacing="1" fill="#fff3c4">BAMBI HOOPS</text>
+      <text x="70" y="25" textAnchor="middle" fontFamily="Impact, sans-serif" fontSize="16" letterSpacing="1" fill="#fff3c4">HEE HOOPS</text>
       {/* the cage, with the backboard and net */}
       <path d="M18 34 V190 M122 34 V190" stroke="#c7c9d6" strokeWidth="5" />
       <rect x="20" y="34" width="100" height="130" fill="#17071f" />

@@ -280,7 +280,8 @@
   animation: gifts-bob 3s ease-in-out infinite alternate;
 }
 
-.tag img { object-fit: cover; }
+/* Zoomed in a little, so the face fills the bubble. */
+.tag img { object-fit: cover; scale: 1.4; transform-origin: 50% 40%; }
 
 .giftbox {
   display: block;

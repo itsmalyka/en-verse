@@ -439,7 +439,7 @@ function Hoops({ onBack }: { onBack: () => void }) {
       </button>
       <p className="ha-marquee">
         <span>Ace Zone</span>
-        Bambi Hoops
+        Hee Hoops
       </p>
 
       <div className="ha-screen">

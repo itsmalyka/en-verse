@@ -7,6 +7,7 @@ import { GiftSong, useSong } from "./gift-song";
 import JungwonGift from "./jungwon-jar";
 import SunghoonGift from "./sunghoon-gift";
 import HeeseungGift from "./heeseung-arcade";
+import NikiGift from "./niki-school";
 
 type Gift = {
   name: string;
@@ -14,25 +15,25 @@ type Gift = {
   color: string;
   /** How tall the box is: the lid's height in the drawing (smaller is taller). */
   lid: number;
-  /** A file in public/assets/party. Until there is one, the tag shows the initial. */
+  /** A file in public/assets/gifticons. Until there is one, the tag shows the initial. */
   photo?: string;
 };
 
 const GIFTS: Gift[] = [
-  { name: "Jungwon", color: "#8b5cf6", lid: 30 },
+  { name: "Jungwon", color: "#8b5cf6", lid: 30, photo: "won1.jpeg" },
   { name: "Heeseung", color: "#dc2626", lid: 22 },
-  { name: "Jay", color: "#d97706", lid: 30 },
-  { name: "Jake", color: "#0ea5e9", lid: 16 },
-  { name: "Sunghoon", color: "#10b981", lid: 30 },
-  { name: "Sunoo", color: "#e11d73", lid: 24 },
-  { name: "Ni-ki", color: "#ea580c", lid: 30 },
+  { name: "Jay", color: "#d97706", lid: 30, photo: "jay1.jpeg" },
+  { name: "Jake", color: "#0ea5e9", lid: 16, photo: "jake1.jpeg" },
+  { name: "Sunghoon", color: "#10b981", lid: 30, photo: "hoon1.jpeg" },
+  { name: "Sunoo", color: "#e11d73", lid: 24, photo: "sunoo1.jpeg" },
+  { name: "Ni-ki", color: "#ea580c", lid: 30, photo: "niki1.jpeg" },
 ];
 
 // Jake's playlist, opened in a new tab.
 const PLAYLIST =
   "https://open.spotify.com/playlist/6oKxf10WjzGU3L0FHVUTTL?si=4b1f881015734c0b&pt=8c5173ebd44a9c426831255ebd6a327c";
 
-// A table of wrapped gifts, one from each member. every one but Ni-ki's is ready so far.
+// A table of wrapped gifts, one from each member. every member's is ready.
 export default function GiftTable({ onClose }: { onClose: () => void }) {
   const [opening, setOpening] = useState<Gift | null>(null);
   const [waiting, setWaiting] = useState<string | null>(null);
@@ -58,7 +59,7 @@ export default function GiftTable({ onClose }: { onClose: () => void }) {
   }, [opening, onClose]);
 
   function pick(gift: Gift) {
-    if (gift.name === "Jake" || gift.name === "Jay" || gift.name === "Sunoo" || gift.name === "Jungwon" || gift.name === "Sunghoon" || gift.name === "Heeseung") {
+    if (gift.name === "Jake" || gift.name === "Jay" || gift.name === "Sunoo" || gift.name === "Jungwon" || gift.name === "Sunghoon" || gift.name === "Heeseung" || gift.name === "Ni-ki") {
       setWaiting(null);
       setOpening(gift);
     } else {
@@ -102,7 +103,7 @@ export default function GiftTable({ onClose }: { onClose: () => void }) {
                 aria-label={`${gift.name}'s gift`}
               >
                 <span className="tag" style={{ borderColor: gift.color, color: gift.color }}>
-                  {gift.photo ? <Image src={`/assets/party/${gift.photo}`} alt="" fill sizes="56px" /> : gift.name[0]}
+                  {gift.photo ? <Image src={`/assets/gifticons/${gift.photo}`} alt="" fill sizes="56px" /> : gift.name[0]}
                 </span>
                 <GiftBox color={gift.color} lid={gift.lid} />
                 <span className="gift-name">{gift.name}</span>
@@ -449,6 +450,8 @@ function Unwrap({ gift, onClose }: { gift: Gift; onClose: () => void }) {
           <SunooGift onClose={onClose} />
         ) : gift.name === "Sunghoon" ? (
           <SunghoonGift onClose={onClose} />
+        ) : gift.name === "Ni-ki" ? (
+          <NikiGift onClose={onClose} />
         ) : gift.name === "Heeseung" ? (
           <HeeseungGift onClose={onClose} />
         ) : gift.name === "Jungwon" ? (

@@ -159,16 +159,6 @@
   min-height: 0;
 }
 
-.arc-machine span {
-  padding: 4px 12px;
-  border: 1px solid #fff6;
-  border-radius: 999px;
-  background: #000a;
-  color: #fff3c4;
-  font-size: 13px;
-  font-weight: 700;
-}
-
 .arc-machine:enabled:hover,
 .arc-machine:focus-visible {
   translate: 0 -6px;
