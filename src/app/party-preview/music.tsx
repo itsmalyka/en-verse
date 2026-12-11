@@ -17,6 +17,7 @@ export default function Music({ on }: { on: boolean }) {
   // Next can keep a left page alive but hidden, so the cleanup has to pause.
   useEffect(() => {
     const player = audio.current;
+    if (player) player.volume = 0.6;
     let resume = false;
     function onVisibility() {
       if (!player) return;

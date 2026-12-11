@@ -35,13 +35,13 @@ export default function GiftTable({ onClose }: { onClose: () => void }) {
   const [opening, setOpening] = useState<Gift | null>(null);
   const [waiting, setWaiting] = useState<string | null>(null);
 
-  // The party song drops to 35% in the gift room. Each gift's own song is left as it is.
+  // The party song drops from 60% to 15% in the gift room. Each gift's own song is left as it is.
   useEffect(() => {
     const party = document.querySelector<HTMLAudioElement>("audio.party-song");
     if (!party) return;
-    party.volume = 0.35;
+    party.volume = 0.15;
     return () => {
-      party.volume = 1;
+      party.volume = 0.6;
     };
   }, []);
 

@@ -9,6 +9,7 @@ function songFor(src: string) {
   if (!audio) {
     audio = new Audio(src);
     audio.loop = true;
+    audio.volume = 0.6;
     audio.preload = "auto";
     songs.set(src, audio);
   }
